@@ -1,0 +1,1676 @@
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Délicatement — Dites-le hardiment. Mais délicatement.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --fond: #FAF7F0; --carte: #FFFFFF; --texte: #2E2C29; --texte-2: #56534E;
+    --accent: #C97B5D; --accent-doux: #EAD4C9; --pastel: #A8C3D1;
+    --bord: #EEE9DF; --rayon: 20px;
+  }
+  body.sombre {
+    --fond: #171614; --carte: #232220; --texte: #EDEAE3; --texte-2: #A8A49C;
+    --accent: #D99A7F; --accent-doux: #3D332E; --pastel: #7FA3B5; --bord: #35322E;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--fond); color: var(--texte);
+    font-family: 'Inter', sans-serif; font-weight: 300; line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    transition: background .35s ease, color .35s ease;
+  }
+  h1, h2, h3 { font-family: 'Fraunces', serif; font-weight: 500; line-height: 1.15; }
+  .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+  nav { display: flex; justify-content: space-between; align-items: center; padding: 26px 0; gap: 14px; }
+  .logo { font-family: 'Fraunces', serif; font-size: 1.3rem; font-weight: 600; white-space: nowrap; }
+  .logo em { color: var(--accent); font-style: normal; }
+  .nav-droite { display: flex; align-items: center; gap: 10px; }
+  .nav-cta {
+    font-size: 0.88rem; text-decoration: none; color: var(--texte);
+    border: 1px solid var(--texte); border-radius: 999px; padding: 9px 20px;
+    transition: all .25s ease; white-space: nowrap;
+  }
+  .nav-cta:hover { background: var(--texte); color: var(--fond); }
+  .ico-btn {
+    background: none; border: 1px solid var(--texte); border-radius: 999px;
+    width: 40px; height: 40px; cursor: pointer; font-size: 1rem; color: var(--texte);
+    display: flex; align-items: center; justify-content: center; position: relative;
+    transition: all .25s ease;
+  }
+  .ico-btn:hover { background: var(--texte); color: var(--fond); }
+  .badge {
+    position: absolute; top: -5px; right: -5px; min-width: 19px; height: 19px;
+    background: var(--accent); color: #fff; border-radius: 999px;
+    font-size: 0.68rem; font-weight: 600; display: flex; align-items: center;
+    justify-content: center; padding: 0 5px; font-family: 'Inter', sans-serif;
+  }
+
+  .hero { text-align: center; padding: 80px 0 90px; }
+  .surtitre { font-size: 0.78rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--texte-2); margin-bottom: 26px; }
+  .hero h1 { font-size: clamp(2.5rem, 6.5vw, 4.4rem); letter-spacing: -0.02em; margin-bottom: 24px; }
+  .hero h1 em { font-style: italic; color: var(--accent); }
+  .hero p.intro { max-width: 520px; margin: 0 auto 34px; font-size: 1.06rem; color: var(--texte-2); }
+  .compteur { font-size: 0.88rem; color: var(--texte-2); margin-bottom: 26px; display: flex; align-items: center; gap: 8px; justify-content: center; }
+  .compteur::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+  .btn-principal {
+    display: inline-block; background: var(--texte); color: var(--fond);
+    text-decoration: none; font-size: 1rem; font-weight: 500;
+    padding: 17px 40px; border-radius: 999px; transition: all .25s ease;
+    border: none; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .btn-principal:hover { background: var(--accent); color: #fff; transform: translateY(-2px); }
+  .btn-fantome {
+    display: inline-block; margin-left: 12px; background: none; color: var(--texte);
+    border: 1px solid var(--bord); font-size: 1rem; font-weight: 400;
+    padding: 17px 30px; border-radius: 999px; cursor: pointer;
+    font-family: 'Inter', sans-serif; transition: all .25s ease;
+  }
+  .btn-fantome:hover { border-color: var(--accent); color: var(--accent); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; max-width: 900px; margin: 0 auto 90px; }
+  .stat { text-align: center; background: var(--carte); border: 1px solid var(--bord); border-radius: var(--rayon); padding: 24px 14px; }
+  .stat .chiffre { display: block; font-family: 'Fraunces', serif; font-size: 1.8rem; color: var(--accent); }
+  .stat .legende { font-size: 0.79rem; color: var(--texte-2); line-height: 1.4; display: block; }
+
+  .section { padding: 80px 0; }
+  .section-titre { text-align: center; margin-bottom: 46px; }
+  .section-titre h2 { font-size: clamp(1.7rem, 4vw, 2.5rem); margin-bottom: 10px; }
+  .section-titre p { color: var(--texte-2); max-width: 480px; margin: 0 auto; }
+
+  .recherche { max-width: 520px; margin: 0 auto 20px; }
+  .recherche input {
+    width: 100%; font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--texte);
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 999px;
+    padding: 15px 24px; outline: none; transition: border .2s, box-shadow .2s;
+  }
+  .recherche input:focus { border-color: var(--accent); box-shadow: 0 4px 18px rgba(201,123,93,.14); }
+  .recherche input::placeholder { color: var(--texte-2); opacity: .7; }
+  .filtres { display: flex; gap: 9px; flex-wrap: wrap; justify-content: center; margin-bottom: 46px; }
+  .filtre {
+    font-family: 'Inter', sans-serif; font-size: 0.84rem; color: var(--texte);
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 999px;
+    padding: 8px 18px; cursor: pointer; transition: all .2s ease;
+  }
+  .filtre:hover { border-color: var(--accent); }
+  .filtre.actif { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+
+  .cartes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .carte {
+    position: relative; background: var(--carte); border: 1px solid var(--bord);
+    border-radius: var(--rayon); padding: 32px 26px; cursor: pointer;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; text-align: left;
+  }
+  .carte:hover { transform: translateY(-5px); box-shadow: 0 18px 38px rgba(46,44,41,.1); border-color: var(--accent); }
+  .carte .icone {
+    width: 48px; height: 48px; border-radius: 14px; background: var(--accent-doux);
+    display: flex; align-items: center; justify-content: center; font-size: 1.4rem; margin-bottom: 20px;
+  }
+  .carte .etiquette-groupe { position: absolute; top: 26px; right: 52px; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--texte-2); }
+  .carte .etoile {
+    position: absolute; top: 18px; right: 16px; background: none; border: none;
+    font-size: 1.15rem; cursor: pointer; color: var(--texte-2); line-height: 1;
+    padding: 4px; transition: transform .2s, color .2s;
+  }
+  .carte .etoile:hover { transform: scale(1.22); color: var(--accent); }
+  .carte h3 { font-size: 1.18rem; margin-bottom: 8px; padding-right: 10px; }
+  .carte p { color: var(--texte-2); font-size: 0.92rem; margin-bottom: 16px; }
+  .carte .lien { font-size: 0.88rem; font-weight: 500; color: var(--accent); }
+  .carte .lien::after { content: " →"; }
+  .aucun { display: none; text-align: center; color: var(--texte-2); font-family: 'Fraunces', serif; font-style: italic; font-size: 1.05rem; padding: 34px 0; }
+
+  .generateur { display: none; max-width: 720px; margin: 0 auto; }
+  .generateur.visible { display: block; animation: apparait .4s ease; }
+  @keyframes apparait { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  .btn-retour {
+    background: none; border: none; color: var(--texte-2); font-family: 'Inter', sans-serif;
+    font-size: 0.88rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; margin-bottom: 28px;
+  }
+  .champ { margin-bottom: 26px; }
+  .champ label {
+    display: block; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--texte-2); margin-bottom: 10px;
+  }
+  .champ textarea, .champ input {
+    width: 100%; min-height: 104px; resize: vertical; font-family: 'Inter', sans-serif;
+    font-size: 1rem; color: var(--texte); background: var(--carte);
+    border: 1px solid var(--bord); border-radius: 14px; padding: 16px 18px; outline: none; transition: border .2s;
+  }
+  .champ input { min-height: auto; }
+  .champ textarea:focus, .champ input:focus { border-color: var(--accent); }
+  .tons { display: flex; gap: 10px; flex-wrap: wrap; }
+  .ton {
+    flex: 1; min-width: 130px; text-align: center; cursor: pointer;
+    border: 1px solid var(--bord); border-radius: 999px; padding: 12px 18px;
+    background: var(--carte); font-size: 0.92rem; color: var(--texte);
+    transition: all .2s ease; user-select: none;
+  }
+  .ton:hover { border-color: var(--accent); }
+  .ton.actif { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+  .btn-generer {
+    display: block; width: 100%; margin-top: 6px; background: var(--accent); color: #fff;
+    border: none; font-family: 'Inter', sans-serif; font-size: 1rem; font-weight: 500;
+    padding: 17px; border-radius: 999px; cursor: pointer; transition: all .25s ease;
+  }
+  .btn-generer:hover { filter: brightness(1.07); transform: translateY(-2px); }
+  .btn-generer:disabled { opacity: .6; cursor: wait; transform: none; }
+
+  .resultat {
+    margin-top: 32px; background: var(--carte); border: 1px solid var(--bord);
+    border-radius: var(--rayon); padding: 32px 28px; display: none;
+  }
+  .resultat.visible { display: block; animation: apparait .4s ease; }
+  .resultat .etiquette { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); margin-bottom: 14px; }
+  .resultat .message { font-family: 'Fraunces', serif; font-size: 1.1rem; line-height: 1.65; margin-bottom: 24px; white-space: pre-wrap; }
+  .resultat .actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .resultat .actions button {
+    font-family: 'Inter', sans-serif; font-size: 0.86rem; font-weight: 500;
+    padding: 10px 20px; border-radius: 999px; cursor: pointer;
+    border: 1px solid var(--texte); background: transparent; color: var(--texte);
+    transition: all .2s ease;
+  }
+  .resultat .actions button:hover { background: var(--texte); color: var(--fond); }
+  .resultat .actions button.wa { border-color: #25D366; color: #1B8A4A; }
+  .resultat .actions button.wa:hover { background: #25D366; color: #fff; }
+
+  .fond-doux { background: var(--accent-doux); border-radius: 38px; }
+  body.sombre .fond-doux { background: #1F1E1C; }
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; }
+  .etape .numero { font-family: 'Fraunces', serif; font-size: 3rem; color: var(--pastel); line-height: 1; margin-bottom: 14px; }
+  .etape h3 { font-size: 1.15rem; margin-bottom: 7px; }
+  .etape p { color: var(--texte-2); font-size: 0.93rem; }
+
+  .news-form { display: flex; flex-direction: column; gap: 12px; max-width: 470px; margin: 0 auto; }
+  .news-form input, .news-form textarea {
+    font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--texte);
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 14px;
+    padding: 15px 22px; outline: none; width: 100%; resize: vertical;
+  }
+  .news-form input { border-radius: 999px; }
+  .news-form input:focus, .news-form textarea:focus { border-color: var(--accent); }
+  .news-form button {
+    font-family: 'Inter', sans-serif; font-size: 0.94rem; font-weight: 500;
+    background: var(--texte); color: var(--fond); border: none; border-radius: 999px;
+    padding: 15px 28px; cursor: pointer; transition: all .25s ease;
+  }
+  .news-form button:hover { background: var(--accent); color: #fff; }
+
+  footer { text-align: center; padding: 60px 0 40px; border-top: 1px solid var(--bord); margin-top: 40px; }
+  footer .logo { display: block; margin-bottom: 8px; }
+  footer p { color: var(--texte-2); font-size: 0.83rem; }
+
+  .overlay {
+    position: fixed; inset: 0; background: rgba(20,18,16,.45); opacity: 0;
+    pointer-events: none; transition: opacity .3s ease; z-index: 40;
+  }
+  .overlay.on { opacity: 1; pointer-events: auto; }
+  .tiroir {
+    position: fixed; top: 0; right: 0; height: 100%; width: min(400px, 92vw);
+    background: var(--fond); border-left: 1px solid var(--bord); z-index: 50;
+    transform: translateX(105%); transition: transform .35s cubic-bezier(.4,0,.2,1);
+    display: flex; flex-direction: column; padding: 24px 20px;
+  }
+  .tiroir.on { transform: none; }
+  .tiroir-entete { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+  .tiroir-entete h3 { font-size: 1.2rem; }
+  .fermer { background: none; border: none; font-size: 1.3rem; cursor: pointer; color: var(--texte); line-height: 1; }
+  .onglets { display: flex; gap: 8px; margin-bottom: 18px; }
+  .onglet {
+    flex: 1; font-family: 'Inter', sans-serif; font-size: 0.85rem; padding: 9px;
+    border-radius: 999px; border: 1px solid var(--bord); background: var(--carte);
+    color: var(--texte); cursor: pointer;
+  }
+  .onglet.actif { background: var(--texte); color: var(--fond); border-color: var(--texte); }
+  .tiroir-liste { flex: 1; overflow-y: auto; }
+  .tiroir-liste p.vide { color: var(--texte-2); font-size: 0.9rem; font-style: italic; text-align: center; padding: 30px 0; }
+  .item {
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 14px;
+    padding: 14px 16px; margin-bottom: 10px; font-size: 0.9rem;
+  }
+  .item .meta { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+  .item .txt { color: var(--texte); white-space: pre-wrap; max-height: 76px; overflow: hidden; line-height: 1.5; }
+  .item .mini { display: flex; gap: 8px; margin-top: 10px; }
+  .item .mini button {
+    font-family: 'Inter', sans-serif; font-size: 0.75rem; padding: 5px 12px;
+    border-radius: 999px; border: 1px solid var(--bord); background: transparent;
+    color: var(--texte-2); cursor: pointer;
+  }
+  .item .mini button:hover { border-color: var(--accent); color: var(--accent); }
+
+  .modale-fond {
+    position: fixed; inset: 0; background: rgba(20,18,16,.55); z-index: 60;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modale-fond.on { display: flex; }
+  .modale {
+    background: var(--fond); border-radius: 24px; padding: 34px 28px;
+    width: 100%; max-width: 400px; text-align: center; position: relative;
+  }
+  .modale h3 { font-size: 1.4rem; margin-bottom: 8px; }
+  .modale p.sous { color: var(--texte-2); font-size: 0.88rem; margin-bottom: 20px; }
+  .modale input {
+    width: 100%; font-family: 'Inter', sans-serif; font-size: 1rem; color: var(--texte);
+    background: var(--carte); border: 1px solid var(--bord); border-radius: 14px;
+    padding: 14px 16px; outline: none; margin-bottom: 12px;
+  }
+  .modale input:focus { border-color: var(--accent); }
+  .modale .btn-principal { width: 100%; }
+  .modale .lien-bas {
+    display: block; margin-top: 14px; background: none; border: none; cursor: pointer;
+    color: var(--accent); font-family: 'Inter', sans-serif; font-size: 0.85rem;
+    text-decoration: underline; text-underline-offset: 4px;
+  }
+  .modale-fermer { position: absolute; top: 14px; right: 18px; }
+
+  .toast {
+    position: fixed; bottom: 26px; left: 50%; transform: translate(-50%, 120%);
+    background: var(--texte); color: var(--fond); font-family: 'Inter', sans-serif;
+    font-size: 0.9rem; padding: 13px 24px; border-radius: 999px; z-index: 90;
+    transition: transform .4s cubic-bezier(.4,0,.2,1); max-width: 90vw; text-align: center;
+  }
+  .toast.on { transform: translate(-50%, 0); }
+
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) { .cartes { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 700px) {
+    .cartes { grid-template-columns: 1fr; }
+    .etapes { grid-template-columns: 1fr; gap: 30px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .hero { padding: 54px 0 66px; }
+    .btn-fantome { margin: 12px 0 0; display: block; width: 100%; }
+    .section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+<div class="overlay" id="overlay"></div>
+
+<aside class="tiroir" id="tiroir">
+  <div class="tiroir-entete">
+    <h3 id="titre-tiroir">Mes favoris</h3>
+    <button class="fermer" id="fermer-tiroir">✕</button>
+  </div>
+  <div class="onglets">
+    <button class="onglet actif" data-onglet="favoris">Favoris</button>
+    <button class="onglet" data-onglet="historique">Historique</button>
+  </div>
+  <div class="tiroir-liste" id="tiroir-liste"></div>
+</aside>
+
+<div class="modale-fond" id="modale-fond">
+  <div class="modale">
+    <button class="fermer modale-fermer" id="fermer-modale">✕</button>
+    <h3 id="modale-titre">Bienvenue sur Délicatement</h3>
+    <p class="sous">Connectez-vous pour garder votre historique sur tous vos appareils.</p>
+    <input type="email" id="modale-email" placeholder="votre@email.fr" autocomplete="email">
+    <input type="password" id="modale-mdp" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password">
+    <div id="modale-erreur" style="min-height:18px; margin:4px; color:#ef3157; font-size:13px; font-weight:bold;"></div>
+    <button class="btn-principal" id="modale-action">Se connecter</button>
+    <button class="lien-bas" id="modale-bascule">Pas encore de compte ? Créer un compte</button>
+  </div>
+</div>
+
+<div class="container">
+
+  <nav>
+    <span class="logo">Délicate<em>ment</em></span>
+    <div class="nav-droite">
+      <button class="ico-btn" id="btn-theme" title="Clair / sombre">🌙</button>
+      <button class="ico-btn" id="btn-tiroir" title="Mes favoris">☆<span class="badge" id="badge-fav" style="display:none">0</span></button>
+      <button class="ico-btn" id="btn-compte" title="Mon compte">👤</button>
+      <a class="nav-cta" href="#categories">Commencer</a>
+    </div>
+  </nav>
+
+  <header class="hero" id="hero">
+    <p class="surtitre">Le générateur de messages difficiles</p>
+    <h1>Dites-le hardiment.<br>Mais <em>délicatement</em>.</h1>
+    <p class="intro">Certains messages sont délicats à écrire. Nous trouvons les mots justes — avec politesse, humour ou fermeté — pour que vous n'ayez plus à hésiter.</p>
+    <p class="compteur" id="compteur">34 situations disponibles</p>
+    <a class="btn-principal" href="#categories">Trouver mes mots</a>
+    <button class="btn-fantome" id="surprends">🎲 Surprends-moi</button>
+  </header>
+
+  <section class="stats reveal">
+    <div class="stat"><span class="chiffre" id="stat-total">24 812</span><span class="legende">messages délicats générés</span></div>
+    <div class="stat"><span class="chiffre" id="stat-mois">3 147</span><span class="legende">ce mois-ci</span></div>
+    <div class="stat"><span class="chiffre" id="stat-vous">0</span><span class="legende">générés par vous</span></div>
+    <div class="stat"><span class="chiffre">97%</span><span class="legende">de malaises évités</span></div>
+  </section>
+
+  <section class="section" id="categories">
+    <div class="section-titre" id="titre-categories">
+      <h2>Choisissez votre situation</h2>
+      <p>Des dizaines de grands moments de la vie quotidienne, et mille façons de les traverser avec grâce.</p>
+    </div>
+
+    <div id="zone-cartes">
+      <div class="recherche">
+        <input type="text" id="recherche" placeholder="Rechercher une situation… (ex. : rompre, loyer, patron)" autocomplete="off">
+      </div>
+      <div class="filtres" id="filtres"></div>
+      <div class="cartes" id="liste-cartes"></div>
+      <p class="aucun" id="aucun">Aucune situation ne correspond… mais nous y travaillons !</p>
+    </div>
+
+    <div class="generateur" id="generateur">
+      <button class="btn-retour" id="retour">← Choisir une autre situation</button>
+      <div class="section-titre" style="margin-bottom:34px;">
+        <h2 id="titre-gen"></h2>
+        <p>Décrivez brièvement votre situation, choisissez un ton, et laissez-nous faire.</p>
+      </div>
+      <div class="champ">
+        <label for="contexte">Votre situation</label>
+        <textarea id="contexte" placeholder="Ex. : Nous sommes ensemble depuis trois ans, mais je n'arrive plus à me projeter…"></textarea>
+      </div>
+      <div class="champ">
+        <label>Choisissez le ton</label>
+        <div class="tons" id="tons">
+          <div class="ton" data-ton="politesse">🤍 Politesse</div>
+          <div class="ton" data-ton="humour">😊 Humour</div>
+          <div class="ton" data-ton="fermete">🪨 Fermeté</div>
+        </div>
+      </div>
+      <button class="btn-generer" id="btn-generer">Trouver mes mots</button>
+
+      <div class="resultat" id="resultat">
+        <p class="etiquette" id="etiquette-resultat">Votre message</p>
+        <p class="message" id="message"></p>
+        <div class="actions">
+          <button id="btn-copier">Copier</button>
+          <button class="wa" id="btn-wa">WhatsApp</button>
+          <button id="btn-mail">E-mail</button>
+          <button id="btn-partager">Partager</button>
+          <button id="btn-fav-msg">☆ Favori</button>
+          <button id="btn-autre">Autre version</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section fond-doux reveal" id="comment">
+    <div class="section-titre">
+      <h2>Comment ça marche</h2>
+      <p>Trois étapes, moins d'une minute, zéro malaise.</p>
+    </div>
+    <div class="etapes">
+      <div class="etape">
+        <div class="numero">01</div>
+        <h3>Décrivez la situation</h3>
+        <p>Quelques mots sur le contexte : à qui, quoi, et depuis combien de temps ça traîne.</p>
+      </div>
+      <div class="etape">
+        <div class="numero">02</div>
+        <h3>Choisissez le ton</h3>
+        <p>Politesse courtoise, humour léger ou fermeté assumée ? À vous de trancher.</p>
+      </div>
+      <div class="etape">
+        <div class="numero">03</div>
+        <h3>Copiez et envoyez</h3>
+        <p>Recevez un message prêt à l'emploi, ajustez un détail si besoin, et cliquez sur « Envoyer ».</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="avis">
+    <div class="section-titre">
+      <h2>Votre avis compte</h2>
+      <p>Dites-nous ce que vous pensez du site : vos retours façonnent Délicatement.</p>
+    </div>
+    <form class="news-form" id="form-avis">
+      <input type="text" id="avis-pseudo" placeholder="Votre pseudo (optionnel)" maxlength="40">
+      <textarea id="avis-texte" rows="4" placeholder="Votre avis, suggestion ou idée de situation…" maxlength="800"></textarea>
+      <button type="submit">Envoyer mon avis</button>
+    </form>
+  </section>
+
+  <section class="section" id="newsletter">
+    <div class="section-titre">
+      <h2>Restez délicatement informé·e</h2>
+      <p>Une newsletter discrète, deux fois par mois : nouvelles situations, messages cultes et conseils de tact.</p>
+    </div>
+    <form class="news-form" id="news-form" style="flex-direction:row;">
+      <input type="email" id="email" placeholder="votre@email.fr" required style="border-radius:999px;">
+      <button type="submit" style="white-space:nowrap;">S'inscrire</button>
+    </form>
+  </section>
+
+  <footer>
+    <span class="logo">Délicate<em>ment</em></span>
+    <p>Parce que les vrais mots sont parfois les plus difficiles à trouver.</p>
+  </footer>
+
+</div>
+
+<script>
+/* ============================================================
+   BIBLIOTHÈQUE DE MESSAGES — 34 SITUATIONS
+   ============================================================ */
+const BIBLIOTHEQUE = {
+  rompre: {
+    titre: "Rompre avec son copain / sa copine", emoji: "💔", groupe: "Amour",
+    desc: "Mettre un point final sans transformer la rupture en champ de bataille.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe tenais à te le dire avec honnêteté et respect : je crois que notre histoire est arrivée à son terme. Ce n'est ni un caprice ni une décision prise à la légère. Je garde de nous de très beaux souvenirs, et j'espère que nous saurons rester en paix l'un avec l'autre.",
+        "Coucou,\n\nAprès beaucoup de réflexion, je dois te dire ce que je ressens vraiment : je ne suis plus heureux(se) dans notre relation, et il est plus juste de te le dire que de faire semblant. Merci pour tout ce que tu m'as apporté. J'aimerais qu'on se laisse la place de tourner la page tranquillement.",
+        "Salut,\n\nCe message est difficile à écrire, mais je préfère l'honnêteté au silence : je ne me projette plus dans notre couple. J'ai besoin de mettre fin à notre relation, dans le respect de ce qu'on a été. Merci pour ces moments, vraiment."
+      ],
+      humour: [
+        "Coucou,\n\nJ'ai fait le point, et je crois qu'on est arrivés au bout de notre saison 3 : les intrigues tournent en rond, les dialogues s'essoufflent, et même le générique nous fatigue. Je préfère qu'on arrête avant le naufrage. Tu resteras mon personnage préféré de cette histoire.",
+        "Salut,\n\nPetite annonce : notre couple a atteint sa date de péremption, sans que personne n'ait rien fait de mal. Il faut juste savoir s'arrêter quand le gâteau est encore bon. Merci pour ces années — et promis, je ne récupère pas les souvenirs.",
+        "Coucou,\n\nLe diagnostic est tombé : notre couple souffre d'une grave insuffisance d'étincelles. Les médecins (moi, à 2 h du matin, en réfléchissant) recommandent une séparation préventive. Prends soin de toi, c'est un ordre."
+      ],
+      fermete: [
+        "Écoute,\n\nJe vais être clair(e) parce que je te dois la vérité : c'est fini. Ce n'est pas négociable et ce n'est pas une menace, c'est une décision. Je te demande de la respecter, comme j'ai respecté les années qu'on a passées ensemble.",
+        "Bonjour,\n\nJe mets un terme à notre relation, aujourd'hui, définitivement. Trop de choses n'ont pas fonctionné et je ne veux plus les revivre. Je ne cherche ni explication supplémentaire ni dispute : juste à avancer, et je te souhaite sincèrement d'en faire autant.",
+        "Salut,\n\nMa décision est prise : c'est fini, et ce n'est pas un débat. J'ai donné assez d'explications au fil des semaines. Je te demande uniquement le respect de cette décision. Bonne continuation à toi."
+      ]
+    }
+  },
+  deuxieme: {
+    titre: "Refuser un second rendez-vous", emoji: "🌹", groupe: "Amour",
+    desc: "Le premier était charmant, mais non. Le dire avant que l'autre ne se projette.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJ'ai passé un très bon moment hier, merci encore pour cette soirée. Je dois cependant être honnête : je n'ai pas ressenti ce petit quelque chose qui me donnerait envie d'aller plus loin. Je préfère te le dire maintenant, avec tout mon respect, plutôt que de te laisser espérer.",
+        "Bonjour,\n\nMerci pour ce moment sympathique et pour ta conversation. Je ne me vois pas poursuivre sur cette voie, sans que cela enlève quoi que ce soit à ton charme. J'espère que tu trouveras très vite quelqu'un qui saura l'apprécier à sa juste valeur.",
+        "Bonjour,\n\nLa soirée était agréable et je t'en remercie. Pour autant, je ne souhaite pas la renouveler : mieux vaut la sincérité d'aujourd'hui que la fuite de demain. Je te souhaite une très belle route."
+      ],
+      humour: [
+        "Salut,\n\nVerdict de la commission (moi, mon café et ma conscience) : excellente soirée, mais pas de deuxième épisode. Ce n'est pas toi, c'est la chimie — elle est capricieuse. Merci pour les fous rires, et bonne chasse au grand amour, tu le mérites !",
+        "Coucou,\n\nJ'ai adoré parler avec toi, mais mon cœur a fait grève au moment du verdict. Il n'a pas voté pour un second rendez-vous, et je me range à son avis. Sincèrement : belle route à toi, et merci pour cette soirée.",
+        "Salut,\n\nAprès délibération du jury (et il a délibéré longtemps), le verdict est : super soirée, mais pas de suite. Tu es quelqu'un de très bien — simplement pas pour moi. Garde ton énergie pour ta prochaine grande histoire !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe préfère être directe : je ne souhaite pas nous revoir. La soirée était agréable mais il n'y a pas eu de déclic de mon côté, et je ne crois pas aux secondes chances par politesse. Merci de ta compréhension, et bonne continuation.",
+        "Salut,\n\nJe te réponds franchement pour ne pas te faire perdre de temps : pas de second rendez-vous de mon côté. Rien de personnel, simplement pas d'alchimie. Je te souhaite le meilleur — sincèrement.",
+        "Bonjour,\n\nMa réponse est non pour un second rendez-vous, et elle est définitive. Je te le dis dès maintenant par respect pour ton temps. Je te souhaite de trouver la personne qui t'attend quelque part."
+      ]
+    }
+  },
+  couple: {
+    titre: "Dire non à un projet de son couple", emoji: "🛋️", groupe: "Amour",
+    desc: "Un canapé à 2 000 €, une seconde voiture, un chien. Dire non sans dire non.",
+    tons: {
+      politesse: [
+        "Mon cœur,\n\nJ'ai bien réfléchi à ta proposition, et je préfère être honnête : je ne suis pas à l'aise avec cette idée pour le moment, notamment côté budget. Cela ne veut pas dire jamais — parlons-en calmement avec des chiffres, d'accord ?",
+        "Chéri(e),\n\nMerci de m'avoir partagé ce projet, ça me touche. Mais je ne me sens pas prêt(e) à m'y engager aujourd'hui. J'aimerais qu'on prenne le temps d'en parler sérieusement avant toute décision.",
+        "Mon amour,\n\nJ'ai pesé ta proposition avec soin, et je ne me sens pas de m'y engager en ce moment. Ce n'est pas un refus définitif, c'est un besoin de temps. On en reparle dans quelques semaines, avec des éléments concrets ?"
+      ],
+      humour: [
+        "Mon amour,\n\nJ'ai soumis ton projet à mon comité financier (mon compte, mes rêves et mon anxieux intérieur). Vote : abstention inquiète. Proposons plutôt un essai : on dort sur le canapé actuel une semaine de plus et on redébat.",
+        "Chéri(e),\n\nTon idée est magnifique. Mon portefeuille, lui, a fait un malaise. Négocions : je signe si on trouve trois mois d'épargne. Jusque-là, projet en pause gourmande.",
+        "Mon cœur,\n\nJ'ai interrogé l'oracle (mon application bancaire) : elle affiche un avertissement rouge clignotant. Traduction : belle idée, mauvais trimestre. Reprenons le dossier au printemps !"
+      ],
+      fermete: [
+        "Écoute,\n\nMa réponse est non pour ce projet, et je vais te dire pourquoi honnêtement : nos finances ne le permettent pas et je ne veux pas m'endetter pour ça. Ce n'est pas contre toi, c'est une limite. On peut parler d'alternatives.",
+        "Mon cœur,\n\nJe ne suis pas d'accord avec ce projet, et je préfère le dire franchement plutôt que d'accepter par lassitude. Pour moi, ce n'est pas une priorité. Si tu veux en discuter, je suis là — mais ma position ne changera pas par pression.",
+        "Écoute,\n\nMa décision est prise : ce projet n'aura pas lieu, du moins pas dans ces conditions. Je préfère une discussion honnête aujourd'hui qu'un ressentiment demain. J'aimerais qu'on respecte chacun nos limites."
+      ]
+    }
+  },
+  operateur: {
+    titre: "Rompre avec son opérateur", emoji: "📞", groupe: "Argent",
+    desc: "Après des années de fidélité et des factures surprises, il est temps de tourner la page.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nAprès mûre réflexion, je vous informe de ma décision de résilier mon abonnement. Votre service m'a accompagné longtemps, mais nos chemins doivent aujourd'hui se séparer. Je vous remercie pour ces années et vous prie d'agréer mes salutations distinguées.",
+        "Bonjour,\n\nJe souhaite par la présente résilier mon abonnement, sans animosité aucune. Les circonstances évoluent, les besoins aussi. Je vous saurais gré de bien vouloir entamer les démarches nécessaires. En vous remerciant par avance pour votre professionnalisme.",
+        "Bonjour,\n\nJe vous informe de ma volonté de résilier mon abonnement à effet immédiat, dans le respect des conditions contractuelles. Je vous remercie de me confirmer par écrit les modalités de clôture de mon compte."
+      ],
+      humour: [
+        "Bonjour,\n\nAprès tout ce temps ensemble, je dois être honnête : ce n'est pas moi, c'est votre tarif. La relation était belle, mais elle est devenue trop chère pour mon cœur… et mon portefeuille. Merci pour tout, et vive la portabilité du numéro.",
+        "Bonjour,\n\nOn dit qu'il faut savoir dire non. Alors voilà : non. Ma facture a pris des libertés que je ne peux plus tolérer. Je résilie, avec le sourire mais sans regret. Bonne continuation — sans moi.",
+        "Bonjour,\n\nNos chemins se sont croisés tant de fois dans la boutique en ligne, mais le temps est venu de dire adieu. Ma facture a été plus émouvante que mon réseau. Je résilie — en gardant un souvenir ému de vos files d'attente."
+      ],
+      fermete: [
+        "Bonjour,\n\nJe constate une augmentation de tarif non prévue au contrat. Conformément aux conditions générales et au Code de la consommation, je vous demande la résiliation immédiate de mon abonnement, sans frais ni délai de préavis. Tout prélèvement ultérieur sera contesté.",
+        "Bonjour,\n\nLa hausse récente de mes mensualités constitue une modification unilatérale du contrat. J'exige la résiliation de mon abonnement sous 15 jours, avec confirmation écrite. À défaut, je saisirai le médiateur des communications électroniques.",
+        "Bonjour,\n\nJe demande la résiliation immédiate et sans frais de mon abonnement, au motif d'une hausse tarifaire non consentie. Conformément à la loi, aucune retenue ne peut m'être opposée. Merci de confirmer par écrit la clôture sous 8 jours."
+      ]
+    }
+  },
+  diner: {
+    titre: "Esquiver un dîner ennuyeux", emoji: "🍽️", groupe: "Social",
+    desc: "Une excuse élégante, invérifiable et sans culpabilité. Votre canapé vous remerciera.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe vous écris avec un vrai pincement au cœur : je ne pourrai finalement pas être des vôtres samedi, une obligation familiale s'est imposée à la dernière minute. Je suis sincèrement désolé·e et j'espère que nous trouverons une autre occasion très bientôt.",
+        "Chère amie, cher ami,\n\nMalgré mon enthousiasme de départ, je dois décliner votre invitation avec toutes mes excuses. La semaine s'annonce plus chargée que prévu. Puis-je vous inviter moi-même très prochainement pour me faire pardonner ?",
+        "Bonjour,\n\nC'est avec regret que je dois décliner votre dîner de samedi : un imprévu d'organisation me retient. Je suis vraiment désolé·e, et j'espère que la soirée sera magnifique. On se rattrape très vite, promis !"
+      ],
+      humour: [
+        "Salut !\n\nGrande nouvelle : mon canapé et moi avons un rendez-vous crucial samedi soir. Il ne transige pas, et moi non plus. Tu me pardonneras — offre-lui des cacahuètes de ma part. On se rattrape très vite, promis !",
+        "Coucou !\n\nMon coach m'a formellement interdit le plaisir ce week-end (il dit que j'ai déjà atteint mon quota mensuel de joie). Je dois obéir. Mais je te dois un dîner, et je paie mes dettes. À très vite !",
+        "Salut,\n\nSamedi soir, je dois malheureusement choisir entre ta soirée et mon plaid. Le plaid a gagné — il a un mandataire légal très convaincant. Tu me pardonneras, et je te dois une soirée exceptionnelle en échange !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe te remercie pour l'invitation, mais je ne pourrai pas être présent·e samedi. Sans détour : mes soirées sont comptées et je les consacre en ce moment à d'autres priorités. J'espère que tu comprendras — et je te propose qu'on se voie en tête-à-tête une autre fois.",
+        "Salut,\n\nJe vais être direct·e : ce dîner ne me tente pas vraiment, et je préfère te le dire franchement plutôt que d'inventer une excuse. En revanche, je serais ravi·e de te voir en petit comité, là où on peut vraiment discuter.",
+        "Salut,\n\nJe décline l'invitation de samedi, définitivement. J'organise mes week-ends différemment en ce moment, et je préfère le dire clairement. On se retrouve très bientôt, autrement."
+      ]
+    }
+  },
+  invitation: {
+    titre: "Refuser une invitation", emoji: "✉️", groupe: "Social",
+    desc: "Mariage, crémaillère, anniversaire : dire non sans froisser, c'est tout un art.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nQuel honneur d'avoir été convié à votre pendaison de crémaillère ! C'est avec un sincère regret que je vous annonce mon absence ce jour-là, un engagement familial étant déjà prévu. Je vous souhaite une superbe fête et j'espère admirer bientôt votre nouveau chez-vous.",
+        "Chers tous,\n\nC'est avec le plus grand plaisir que j'ai reçu votre invitation, et avec un pincement au cœur que je dois la décliner : je serai en déplacement à cette date. Je vous prie de ne pas y voir un manque d'affection, bien au contraire. Profitez bien !",
+        "Bonjour,\n\nMerci beaucoup pour cette invitation qui me touche. Je dois pourtant décliner, une obligation déjà engagée tombant ce même jour. Je penserai très fort à vous et j'espère rattraper mon absence autour d'un café très bientôt."
+      ],
+      humour: [
+        "Salut !\n\nTon invitation m'a fait sourire… jusqu'à ce que mon compte en banque, lui, pleure. Entre le cadeau, le trajet et le costume repassé en urgence, mon mois de mai est déjà en faillite. Je décline avec amour, et je te dois une soirée rien qu'à nous. Ça compte double !",
+        "Coucou !\n\nJ'ai analysé le dossier de ton anniversaire avec sérieux. Verdict : j'adorerais venir, mais ma batterie sociale affiche 4 % et le chargeur est cassé. Je décline cette année, mais je te promets une présence flamboyante l'année prochaine. Joyeux anniversaire à distance !",
+        "Salut,\n\nAprès consultation de mon agenda (et de mon chat, qui a un avis), je dois décliner ton invitation. Sache que mon absence est un manque pour moi avant d'en être un pour ta fête. Prends des photos et raconte-moi tout !"
+      ],
+      fermete: [
+        "Bonjour,\n\nMerci pour l'invitation. Je serai honnête : je ne pourrai pas venir, et j'ai décidé de ne plus accepter d'invitations par politesse. Ce n'est rien de personnel envers toi, mais je protège mon temps libre en ce moment. J'espère que ce sera une belle réussite, sincèrement.",
+        "Salut,\n\nJe te remercie pour l'invitation, mais je décline. Je fais le tri dans mes engagements et je privilégie en ce moment les moments plus calmes. J'espère que tu le prendras comme je le pense : sans détour et sans rancune. À bientôt, en tête-à-tête.",
+        "Bonjour,\n\nMa réponse est non, et je préfère te la donner clairement plutôt qu'une excuse approximative. Je ne me sens pas d'attaque pour cet événement et j'assume ce choix. Je te souhaite une magnifique soirée."
+      ]
+    }
+  },
+  vaisselle: {
+    titre: "Le rappel à l'ordre de la vaisselle", emoji: "🥂", groupe: "Quotidien",
+    desc: "Ça fait trois semaines que la pile dort dans l'évier. Dites-le sans jouer les parents.",
+    tons: {
+      politesse: [
+        "Coucou,\n\nPetit message en douceur : la pile de vaisselle dans l'évier commence à former sa propre civilisation. Si tu pouvais passer la tailler avant la fin du week-end, l'harmonie du foyer t'en serait très reconnaissante. Merci d'avance.",
+        "Salut,\n\nJe me permets une petite pensée vaisselle : trois jours qu'elle attend patiemment. Un tour rapide de ta part serait un vrai cadeau pour la maisonnée. Merci beaucoup !",
+        "Coucou,\n\nJe sais que ce n'est pas le sujet le plus glamour, mais la vaisselle s'accumule et j'aimerais qu'on s'y mette ensemble ce soir. Tu prends les assiettes, je prends les casseroles ? Merci d'avance !"
+      ],
+      humour: [
+        "Bonjour,\n\nExcellente nouvelle : votre vaisselle a entamé une procédure de déclaration d'indépendance. Pour éviter l'incident diplomatique, merci de bien vouloir la reconnaître comme propre sous 48 heures. Signé : le conseil de l'évier.",
+        "Salut !\n\nJ'ai compté : 14 assiettes, 9 verres et une casserole qui a désormais le droit de vote. Il ne manque plus que toi devant le lave-vaisselle pour clore ce recensement historique. Merci d'avance !",
+        "Salut,\n\nUrgence archéologique : la strate de vaisselle du 12 octobre est sur le point d'être classée au patrimoine. Une intervention rapide de ta part éviterait l'excavation totale. Merci pour la science !"
+      ],
+      fermete: [
+        "Salut,\n\nOn avait convenu d'un tour de vaisselle alterné. Ça fait trois semaines que ce n'est pas respecté, et je commence à faire tout le travail. J'ai besoin que tu t'y mettes ce soir, sinon on rediscutera ensemble du partage des tâches. Merci de ta réponse rapide.",
+        "Coucou,\n\nJe dis les choses clairement mais sans agressivité : l'état de la vaisselle n'est plus acceptable. Chacun son tour, comme convenu. J'attends que ce soit réglé d'ici demain soir, sans qu'on ait à en reparler. Merci.",
+        "Salut,\n\nLa vaisselle, c'est ton tour depuis trois jours et je finis systématiquement par la faire. Ce n'est plus tenable. Je demande que ce soit fait ce soir, et que nos tours soient respectés à l'avenir."
+      ]
+    }
+  },
+  loyer: {
+    titre: "Demander son loyer au colocataire", emoji: "🏠", groupe: "Argent",
+    desc: "Le 5 du mois est passé depuis belle lurette. Rappelons le tonneau sans guerre froide.",
+    tons: {
+      politesse: [
+        "Salut,\n\nPetit rappel tout doux : le loyer de ce mois-ci n'est pas encore arrivé sur mon compte. Je sais que ce n'est qu'un oubli, mais la banque, elle, ne connaît pas la nuance. Si tu pouvais régler ta part d'ici vendredi, on éviterait tout malentendu. Merci beaucoup !",
+        "Coucou,\n\nJ'espère que tu vas bien ! Juste un mot au sujet du loyer : ma part est à jour, la tienne m'est encore due. Pas d'inquiétude de mon côté, mais un virement avant la fin de la semaine m'aiderait beaucoup à boucler mes comptes. Merci d'avance !",
+        "Salut,\n\nJe voulais revenir vers toi au sujet du loyer, qui n'est pas encore tombé. Si tu traverses un moment difficile, dis-le-moi, on trouvera une solution. Sinon, un virement d'ici vendredi me soulagerait beaucoup. Merci !"
+      ],
+      humour: [
+        "Salut,\n\nMon banquier m'a demandé de tes nouvelles — et surtout de ton virement. Il commence à s'inquiéter, et ce n'est pas un homme qui s'inquiète souvent. Un loyer avant samedi et tout le monde est rassuré. Merci !",
+        "Coucou,\n\nLa bonne nouvelle : le loyer existe toujours. La moins bonne : il n'est toujours pas chez moi. Selon les rumeurs, un simple virement suffirait à lui faire traverser cette épreuve. Le compte en banque et moi te remercions par avance.",
+        "Salut,\n\nÉnigme du jour : où est passé le loyer ? Indices disponibles : mon relevé bancaire (vide), mon visage (inquiet). Récompense pour toute information : ma gratitude éternelle. Un virement suffira !"
+      ],
+      fermete: [
+        "Salut,\n\nLe loyer est en retard de douze jours. Ce n'est pas la première fois, et je dois être clair·e : ce n'est plus acceptable. J'ai besoin du virement complet avant vendredi, sans exception. Si tu as une difficulté réelle, on en parle — mais en me prévenant, pas en silence.",
+        "Coucou,\n\nTon loyer n'est pas arrivé et nous sommes le 15. Conformément à notre accord, je dois le recevoir en début de mois. J'attends le virement sous 48 heures. Passé ce délai, il faudra qu'on se voie pour redéfinir les règles de la colocation.",
+        "Salut,\n\nTrois retards en deux mois, c'est trop. Je demande le règlement intégral avant vendredi, et un point sérieux sur l'organisation entre nous. Si ce n'est pas réglé, je devrai me tourner vers l'agence, ce que je préfère éviter."
+      ]
+    }
+  },
+  sport: {
+    titre: "Quitter sa salle de sport", emoji: "🏋️", groupe: "Argent",
+    desc: "Y aller une fois en janvier, jamais depuis. Résilions avec classe, sans frais cachés.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nAprès une période de réflexion, je vous informe de ma décision de résilier mon abonnement, conformément aux conditions prévues au contrat. Je vous remercie pour l'accueil de votre équipe et vous prie de bien vouloir confirmer la prise en compte de ma demande par écrit. Cordialement.",
+        "Bonjour,\n\nJe souhaite résilier mon abonnement à effet de fin de mois, sans motif particulier et sans animosité envers votre établissement. Merci de me confirmer les modalités de résiliation par retour de mail. Bien cordialement.",
+        "Bonjour,\n\nJe vous informe de ma décision de résilier mon abonnement, pour cause de déménagement. Je vous joins le justificatif demandé et vous remercie de bien vouloir acter la résiliation sans frais."
+      ],
+      humour: [
+        "Bonjour,\n\nAprès une analyse statistique rigoureuse de ma fréquentation (3 visites en 11 mois, dont 2 pour utiliser les poids… du parking), j'en conclus que vous n'êtes pas rentables pour moi, ni moi pour vous. Je résilie avec le sourire, mais je résilie.",
+        "Bonjour,\n\nMon tapis de course et moi avons décidé de nous séparer : nous n'avons plus rien en commun depuis janvier. Je résilie mon abonnement, mais je garde les muscles — enfin, l'idée des muscles. Merci pour tout !",
+        "Bonjour,\n\nStatistiques officielles : mes séances de yoga ont toutes eu lieu dans mon imagination. La salle, elle, mérite mieux qu'un client fantôme. Je résilie, et je vous souhaite de trouver des clients plus réels."
+      ],
+      fermete: [
+        "Bonjour,\n\nJe demande la résiliation immédiate et sans frais de mon abonnement, conformément aux dispositions du Code de la consommation applicables aux contrats à durée indéterminée. Je vous rappelle que toute clause de résiliation payante est réputée abusive. Merci de me confirmer par écrit sous 15 jours.",
+        "Bonjour,\n\nContrairement à ce que votre conseiller m'a affirmé au téléphone, la résiliation se fait bien par simple demande écrite. Je confirme donc ma demande, sans préavis ni frais, et j'attends une confirmation écrite. À défaut, je saisirai la DGCCRF.",
+        "Bonjour,\n\nJe résilie mon abonnement à effet immédiat. J'ai déjà subi deux prélèvements après ma première demande — je demande leur remboursement et l'arrêt définitif des prélèvements, sous huit jours. Faute de quoi je contacterai ma banque pour opposition."
+      ]
+    }
+  },
+  pret: {
+    titre: "Refuser un prêt d'argent", emoji: "💰", groupe: "Argent",
+    desc: "« Tu peux me dépanner ? » Dire non sans se justifier pendant trois paragraphes.",
+    tons: {
+      politesse: [
+        "Salut,\n\nJ'ai bien reçu ta demande et j'y ai vraiment réfléchi. Malheureusement, ma situation financière ne me permet pas de t'avancer cette somme en ce moment, sans que cela mette en péril mes propres engagements. J'espère que tu comprendras — et j'espère sincèrement que tu trouveras une solution rapidement.",
+        "Coucou,\n\nMerci de m'avoir fait confiance pour ça, ça me touche. Mais je dois être honnête : je ne peux pas prêter cette somme actuellement. Mes marges sont trop justes ce mois-ci. N'hésite pas si je peux t'aider autrement.",
+        "Salut,\n\nJ'ai réfléchi longuement et ma réponse est non — pas par manque d'affection, mais parce que prêter cette somme déséquilibrerait mes propres comptes. Je suis vraiment désolé(e), et je t'embrasse fort."
+      ],
+      humour: [
+        "Salut !\n\nJ'ai soumis ta demande à mon comité de direction (moi, mon compte et mon banquier). Le vote a été unanime : non. Mon compte a même motionné. En revanche, je peux t'offrir un café, des conseils et mon soutien indéfectible. Les trois ne pèsent pas 200 €, mais c'est sincère !",
+        "Coucou !\n\nJ'ai consulté la banque de France… de ma chambre, celle de mes finances. Elle a rendu son verdict : insuffisance de fonds, dossier rejeté. Je te dois autre chose que de l'argent : la vérité. Désolé !",
+        "Salut,\n\nMon compte en banque a ouvert une enquête interne sur ta demande. Conclusion de l'audit : « fonds insuffisants, dignité préservée, réponse : non ». Je reste disponible pour un soutien moral de très haut niveau !"
+      ],
+      fermete: [
+        "Salut,\n\nMa réponse est non, et je préfère te la donner clairement plutôt que de m'égarer en excuses. J'ai une règle simple : je ne prête pas d'argent, pour préserver mes finances et mes amitiés. Cela ne change rien à l'estime que j'ai pour toi. On peut en parler autrement si tu veux.",
+        "Coucou,\n\nJe vais être direct·e : je ne prêterai pas cette somme, et ce n'est pas négociable. Ce n'est pas une question de confiance en toi, mais une limite que je me suis fixée depuis longtemps. J'espère que tu respecteras cette décision sans insister.",
+        "Salut,\n\nLa réponse est non, définitivement, et je n'entrerai pas dans les justifications. Je préfère préserver notre relation en posant clairement mes limites. J'espère que tu comprendras."
+      ]
+    }
+  },
+  weekend: {
+    titre: "Décliner un week-end entre amis", emoji: "🏕️", groupe: "Social",
+    desc: "Deux jours sans électricité avec des inconnus. Non, mais avec tact.",
+    tons: {
+      politesse: [
+        "Salut,\n\nMerci beaucoup pour l'invitation, ça me fait vraiment plaisir qu'on pense à moi ! Malheureusement, je ne pourrai pas me joindre à vous ce week-end-là, une obligation familiale étant déjà calée. Je suis sincèrement désolé·e et j'espère que vous passerez un excellent moment — prenez des photos pour moi !",
+        "Coucou,\n\nJ'aurais adoré venir, mais je dois décliner avec regret : ce week-end est déjà réservé. J'espère que vous passerez un super moment et je me rattraperai sur le prochain ! Dis-moi quand vous y retournez.",
+        "Salut,\n\nMerci pour la proposition, j'y ai vraiment pensé ! Mais je dois décliner : je ressens le besoin de rester chez moi ce week-end-là pour souffler. Ce n'est pas contre vous, c'est pour moi. On se voit très vite autour d'un verre ?"
+      ],
+      humour: [
+        "Salut !\n\nJ'ai évalué ta proposition avec sérieux : deux jours sans électricité, dans une cabane où « l'eau courante » signifie courir jusqu'au ruisseau. Mon verdict : j'adore l'idée… de quelqu'un d'autre. Je décline avec amour, mais je décline.",
+        "Coucou !\n\nMon médecin m'a formellement déconseillé les week-ends sans wifi, il dit que mon groupe sanguin est 4G. Je dois décliner cette aventure sylvestre. Mais j'approuve à 100 % le principe — envoyez-moi un résumé photos, je rirai depuis mon canapé chauffé.",
+        "Salut,\n\nAnalyse technique de ta cabane : pas d'électricité, pas de wifi, pas de chauffage vérifié. Mon corps réagit à ces conditions comme à un film d'horreur. Je décline, mais j'offre symboliquement un marshmallow virtuel à l'équipe."
+      ],
+      fermete: [
+        "Salut,\n\nMerci pour l'invitation, mais non, ce week-end ne me tente pas. Je préfère te le dire franchement plutôt que d'inventer un empêchement : les week-ends d'activités en groupe ne sont pas mon truc, et je préfère investir mon temps libre autrement. Rien de personnel — on se voit bientôt à deux, si tu veux.",
+        "Coucou,\n\nJe décline, sans détour : ce type de week-end n'est pas pour moi, et j'ai décidé de ne plus y aller par politesse. Ça ne change rien à notre amitié, au contraire : je préfère te voir en petit comité, là où on peut vraiment parler. On cale ça ?",
+        "Salut,\n\nMa réponse est non, et je ne chercherai pas d'excuse pour l'embellir. Ce n'est pas ma façon de m'amuser et j'ai décidé d'assumer mes choix sans m'excuser. Tu comptes pour moi — on se voit autrement, c'est tout."
+      ]
+    }
+  },
+  rdv: {
+    titre: "Annuler un rendez-vous", emoji: "📅", groupe: "Quotidien",
+    desc: "Médecin, coiffeur, réunion : un contretemps élégamment exprimé vaut mieux qu'une disparition.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe me dois de vous informer, avec toutes mes excuses, qu'un empêchement de dernière minute m'oblige à annuler notre rendez-vous de vendredi. Je vous prie de bien vouloir me proposer un nouveau créneau ; je m'adapte volontiers. Je vous remercie pour votre compréhension.",
+        "Bonjour,\n\nUn imprévu professionnel me contraint à reporter notre rendez-vous prévu jeudi. Toutes mes excuses pour ce désagrément, que j'aurais souhaité éviter. Seriez-vous disponible la semaine prochaine ? Je vous remercie par avance.",
+        "Bonjour,\n\nJe suis contraint·e d'annuler notre rendez-vous de vendredi, pour des raisons indépendantes de ma volonté. Je m'en excuse sincèrement et je reste entièrement disponible pour reprogrammer dès que possible."
+      ],
+      humour: [
+        "Bonjour !\n\nMon agenda, dans un excès de zèle, a empilé deux rendez-vous au même moment. L'un d'eux devra céder — et ce n'est pas le vôtre par choix, mais par contrainte calendaire. Pouvons-nous reporter ? Promis, je viendrai avec des excuses de qualité supérieure.",
+        "Bonjour,\n\nCoup de théâtre : mon réveil, mon chat et mon agenda ont conspiré ce matin pour me rappeler que jeudi était impossible. J'en suis désolé·e. Reprogrammons-nous ? J'offre le café pour compenser.",
+        "Bonjour,\n\nAlerte météo dans ma semaine : tempête d'imprévus prévue jeudi. Notre rendez-vous doit être mis à l'abri (reporté). Je propose la semaine prochaine, avec un ciel dégagé et ma présence 100 % garantie."
+      ],
+      fermete: [
+        "Bonjour,\n\nJe confirme l'annulation de notre rendez-vous de jeudi. Un changement de priorité l'impose, sans possibilité de report de ma part cette semaine. Je vous contacterai moi-même pour fixer une nouvelle date lorsque cela sera pertinent pour moi. Cordialement.",
+        "Bonjour,\n\nNotre rendez-vous ne pourra pas avoir lieu comme prévu. Je préfère l'annuler franchement plutôt que de vous faire perdre du temps. Nous reviendrons vers vous quand le contexte le permettra. Bien à vous.",
+        "Bonjour,\n\nL'annulation est confirmée, définitive pour cette semaine. Je préfère être clair·e : je ne reprogrammerai pas pour l'instant. Je vous recontacte quand ce sera le bon moment. Merci de votre compréhension."
+      ]
+    }
+  },
+  retard: {
+    titre: "Annoncer son retard", emoji: "⏰", groupe: "Quotidien",
+    desc: "Vous serez 45 minutes en retard. Autant le dire avant, avec élégance.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe tenais à vous prévenir au plus tôt : un imprévu me retardera d'environ 45 minutes à notre rendez-vous de ce soir. Toutes mes excuses pour ce contretemps, et merci de votre patience. Si cette heure ne vous convient plus, je comprendrai parfaitement que nous reportions.",
+        "Bonjour,\n\nUn souci de transport me retardera d'environ trois quarts d'heure. Je suis sincèrement désolé·e pour ce désagrément et espère que cela ne perturbera pas trop votre programme. Je vous tiens informé·e de mon avancée.",
+        "Bonjour,\n\nPetit message préventif : je serai en retard d'environ 45 minutes ce soir. Je m'en excuse et je vous propose de commencer sans moi si c'est plus simple — je rattraperai en courant (littéralement)."
+      ],
+      humour: [
+        "Salut !\n\nGrande annonce officielle : je serai en retard de 45 minutes. Oui, c'est beaucoup. Non, ce n'est pas ma faute — enfin si, un peu, mais surtout celle des travaux, du bus et de mon réveil (grattez la mention inutile). Merci de patienter, je vous dois un café !",
+        "Coucou !\n\nScoop : la ponctualité et moi, on a rompu il y a longtemps. Verdict du jour : 45 minutes de retard, dans le respect de la tradition. Installez-vous confortablement, commandez sans moi, j'arrive en courant (lentement).",
+        "Salut,\n\nBulletin officiel de la circulation : mon bus s'est fiancé avec la panique. Résultat : 45 minutes de retard. En compensation, je vous dois un dessert. Choisissez bien, c'est ma réputation qui est en jeu !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe serai en retard de 45 minutes, en raison de difficultés de transport indépendantes de ma volonté. Je préfère vous prévenir honnêtement plutôt que de vous faire attendre dans l'incertitude. Si ce délai pose un problème, disons-nous-le simplement et reportons. Cordialement.",
+        "Salut,\n\nJe serai en retard de 45 minutes — c'est assumé et je ne vais pas m'inventer une excuse rocambolesque. Si tu préfères décaler, dis-le-moi maintenant, je respecterai ta décision. Sinon, à tout à l'heure.",
+        "Bonjour,\n\nMon retard sera de 45 minutes, c'est confirmé et je l'assume. Je propose qu'on commence sans moi ou qu'on reporte — à votre convenance, mais je préfère qu'on décide maintenant plutôt que dans une heure."
+      ]
+    }
+  },
+  demission: {
+    titre: "Annoncer sa démission", emoji: "💼", groupe: "Travail",
+    desc: "Quitter son poste avec panache, en laissant une porte ouverte derrière soi.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe vous informe par la présente de ma décision de démissionner de mes fonctions, avec un préavis que je respecterai intégralement. Je tenais à vous remercier pour ces années, pour la confiance accordée et pour tout ce que j'ai appris à vos côtés. Je reste naturellement disponible pour assurer la transmission dans les meilleures conditions.",
+        "Bonjour,\n\nAprès une longue réflexion, j'ai décidé de donner une nouvelle orientation à ma carrière. Je vous remets donc ma démission, avec une réelle reconnaissance pour le chemin parcouru ensemble. Je veillerai à ce que mon départ se passe le plus sereinement possible pour l'équipe.",
+        "Bonjour,\n\nC'est avec un mélange d'émotion et de conviction que je vous annonce ma démission. J'ai pris cette décision après une mûre réflexion, et je souhaite qu'elle se déroule dans la sérénité. Je resterai pleinement mobilisé·e jusqu'à mon dernier jour."
+      ],
+      humour: [
+        "Bonjour,\n\nJ'ai le plaisir de vous annoncer une nouvelle qui va bouleverser ma vie : je démissionne. Rassurez-vous, ce n'est pas vous, c'est moi — j'ai besoin de voir d'autres open spaces. Je pars avec le sourire, des compétences et deux tasses de la salle de pause.",
+        "Bonjour,\n\nAprès mûre analyse des courbes (de motivation), force est de constater qu'elles baissent en flèche. Je préfère partir avant que les graphiques ne passent dans le rouge. Merci pour tout : j'ai beaucoup appris, notamment que j'aimais les pauses café.",
+        "Bonjour,\n\nMa démission est actée : l'univers me signale depuis trois mois qu'il est temps, d'abord par des signes subtils, puis par des réunions de quatre heures. Je m'incline devant le message clair du cosmos — et je pars avec gratitude."
+      ],
+      fermete: [
+        "Bonjour,\n\nJe vous confirme ma démission à effet du [date], conformément à mon contrat. Je respecterai mon préavis, mais je souhaite que celui-ci soit écourté si possible. Je vous demande une confirmation écrite de la bonne réception de ce courrier. Cordialement.",
+        "Bonjour,\n\nMa décision est prise et définitive : je quitte le poste. Je souhaite que mon départ soit organisé proprement, avec une date de sortie fixée rapidement. Merci de me faire parvenir les documents de rupture par écrit. Je reste disponible pour la passation.",
+        "Bonjour,\n\nMa démission est définitive et non négociable. Je demande la confirmation écrite de sa prise en compte, l'établissement de mon solde de tout compte et mon certificat de travail. Je resterai professionnel·le jusqu'au bout, mais je ne reviendrai pas sur cette décision."
+      ]
+    }
+  },
+  augmentation: {
+    titre: "Demander une augmentation", emoji: "📈", groupe: "Travail",
+    desc: "Vous le méritez, mais il faut le dire. Sans s'excuser d'exister.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe souhaite vous entretenir d'une question qui me tient à cœur. Depuis mon arrivée, j'ai eu à cœur de m'investir pleinement, et je constate que mes responsabilités ont évolué. Serait-il possible d'échanger ensemble sur une révision de ma rémunération ? Je serai ravi·e de vous présenter les éléments concrets de ma contribution.",
+        "Bonjour,\n\nJe me permets de solliciter un entretien afin de discuter de l'évolution de mon salaire. Je pense avoir démontré ma fiabilité et mon implication au cours de l'année écoulée, et j'aimerais que nous puissions en parler sereinement. Je vous remercie par avance pour votre écoute.",
+        "Bonjour,\n\nAvec le recul d'une année complète, j'aimerais faire le point sur l'évolution de ma rémunération, en cohérence avec les résultats obtenus et les responsabilités prises. Serait-il possible de convenir d'un rendez-vous sur ce sujet ?"
+      ],
+      humour: [
+        "Bonjour,\n\nPetite question existentielle : mon salaire a-t-il été oublié dans un tiroir lors de la dernière révision ? Je dis ça parce que mon loyer, lui, n'a jamais été oublié. Je serais ravi·e d'en discuter, avec des chiffres et un sourire.",
+        "Bonjour,\n\nJ'ai comparé ma motivation (au sommet) et mon salaire (en bas de la pente). L'écart me semble digne d'un petit ajustement. Seriez-vous disponible pour qu'on parle de l'alignement des courbes ?",
+        "Bonjour,\n\nMon banquier m'a demandé si j'avais un second emploi. Réponse : non, mais j'ai des arguments pour une augmentation. Disposons-nous d'un créneau pour en parler sérieusement (l'humour s'arrêtera à la porte du bureau) ?"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe souhaite une révision de ma rémunération. J'ai repris des missions supplémentaires et dépassé mes objectifs, sans que cela se traduise financièrement. J'attends une réponse concrète d'ici la fin du mois. Si ce n'est pas possible, je souhaiterais comprendre précisément ce qui bloque.",
+        "Bonjour,\n\nMes compétences se sont élargies, mes résultats sont mesurables, et mon salaire n'a pas suivi. Je demande donc une augmentation, et je compte sur vous pour me faire une proposition chiffrée. Je suis ouvert·e à en discuter, mais pas à repartir sans réponse.",
+        "Bonjour,\n\nJe demande formellement une augmentation de salaire, justifiée par mes résultats de l'année (détails joints). J'attends une réponse écrite sous trois semaines. Ce sujet est important pour moi et j'ai besoin d'une réponse claire, pas d'un « on verra »."
+      ]
+    }
+  },
+  voisin: {
+    titre: "Parler à son voisin bruyant", emoji: "🔊", groupe: "Quotidien",
+    desc: "Le mur vibre jusqu'à 1 h du matin. Dites-le avant que la rancune ne s'installe.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe me permets de vous écrire pour un petit sujet : ces derniers temps, j'entends pas mal de bruit tard le soir. Rien de dramatique, mais si vous pouviez faire un peu plus attention après 22 h, cela m'aiderait beaucoup à dormir. Merci d'avance et bonne journée !",
+        "Bonjour,\n\nJ'espère que vous allez bien. Je voulais simplement vous signaler que les sons venant de chez vous me réveillent parfois la nuit. Je suis sûr·e que vous n'y prêtez pas attention — pourriez-vous baisser un peu le volume le soir ? Merci beaucoup !",
+        "Bonjour,\n\nPetit mot de votre voisin du dessous : les soirées de la semaine dernière ont été un peu sonores jusqu'à tard. Si nous pouvions trouver un équilibre qui convienne à tous, je serais très content. Merci pour votre compréhension !"
+      ],
+      humour: [
+        "Bonjour,\n\nGrande nouvelle : vos soirées ont désormais une audience depuis mon canapé. Mon sommeil a même tenté de s'inviter, mais la basse l'a refoulé. Pourriez-vous baisser un peu après 22 h ? Je vous enverrai des cookies en remerciement.",
+        "Bonjour voisin !\n\nJ'ai l'impression que nous partageons désormais votre playlist, mais de force et à 1 h du matin. Je paie ma part de silence si vous baissez le son. Merci !",
+        "Bonjour,\n\nMon plafond connaît désormais par cœur votre playlist du week-end. Il est fan, mais mon sommeil, lui, préfère le jazz silencieux. Un compromis : la fête jusqu'à 22 h, puis le calme ? Merci, et à bientôt pour un vrai concert !"
+      ],
+      fermete: [
+        "Bonjour,\n\nLe bruit venant de chez vous me réveille plusieurs fois par semaine et cela commence à peser. Je vous demande de faire attention après 22 h, comme le prévoit le règlement de l'immeuble. Merci de votre compréhension.",
+        "Bonjour,\n\nJe vous signale le bruit répété provenant de votre appartement en soirée. J'ai besoin de dormir, et je souhaite que cela cesse. Si la situation perdure, je serai contraint·e de le signaler au syndic.",
+        "Bonjour,\n\nC'est le troisième message que j'envoie sur ce sujet sans que rien ne change. Je demande que le bruit cesse après 22 h, conformément au règlement. À défaut de réponse de votre part, je transmettrai le dossier au syndic cette semaine."
+      ]
+    }
+  },
+  "retard-ami": {
+    titre: "Dire à un ami qu'il est toujours en retard", emoji: "⌛", groupe: "Social",
+    desc: "Quarante minutes d'attente, trois fois par mois. Il est temps d'en parler.",
+    tons: {
+      politesse: [
+        "Coucou,\n\nJe t'écris avec beaucoup d'affection : j'ai remarqué que tu arrives souvent avec un peu de retard, et ça finit par peser. Rien de grave, mais si tu pouvais prévenir quand tu es en route, cela m'aiderait à mieux organiser nos rendez-vous. Merci !",
+        "Salut,\n\nJe voulais t'en parler simplement : attendre seule devant un café une demi-heure, je finis par m'y habituer, mais ce n'est pas l'idéal. Un petit message quand tu pars me suffirait. Bises !",
+        "Coucou,\n\nJ'ai remarqué que nos sorties commencent souvent par une longue attente de ma part. Je ne t'en veux pas, mais j'aimerais qu'on s'organise mieux : un message avant de partir, et tout devient simple. Merci d'avance !"
+      ],
+      humour: [
+        "Salut,\n\nStatistique du jour : en moyenne, je t'attends 35 minutes. Je pourrais en faire un livre : « Les amis et moi, une histoire de patience ». Tu crois qu'on peut viser 20 minutes cette année ?",
+        "Coucou !\n\nTa montre et ma patience ont un différend depuis longtemps. Je propose une trêve : un message avant de partir, et je promets de ne plus commander deux cafés par précaution.",
+        "Salut,\n\nPetite nouvelle de mon cerveau : il a développé un système d'alerte spécial « ton retard ». Problème : il s'active 40 minutes avant ton arrivée réelle. Peut-on le reprogrammer avec un simple message de ta part ?"
+      ],
+      fermete: [
+        "Salut,\n\nIl faut que je te le dise clairement : ton retard permanent m'agace et me donne l'impression que mon temps compte moins que le tien. La prochaine fois, je ne t'attendrai que dix minutes. Ce n'est pas une menace, c'est une limite.",
+        "Coucou,\n\nJe t'ai attendu 45 minutes la dernière fois, sans un mot. Ça m'a blessé(e), sincèrement. Je te demande désormais de me prévenir ou de faire un effort réel sur l'heure. On en parle si tu veux, mais je ne veux plus subir.",
+        "Salut,\n\nJ'ai besoin de poser un cadre : à partir de maintenant, j'attends 15 minutes maximum. Au-delà, je repars et on reporte. Ce n'est pas de la rancune, c'est du respect mutuel — j'espère que tu l'entendras ainsi."
+      ]
+    }
+  },
+  voyage: {
+    titre: "Annuler un voyage déjà réservé", emoji: "✈️", groupe: "Social",
+    desc: "Les billets sont pris, mais vous ne pouvez plus partir. Annoncez-le avec honnêteté.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJ'ai une nouvelle qui me coûte à vous annoncer : je vais devoir renoncer à notre voyage. Un imprévu rend mon départ impossible, et j'en suis vraiment navré·e. Je participerai bien entendu aux frais que cela engage, et j'espère que vous partirez quand même profiter de ce beau programme.",
+        "Bonjour,\n\nJe dois malheureusement me retirer de notre voyage, pour des raisons personnelles que je ne fais que découvrir. C'est un vrai crève-cœur, je tenais à vous le dire dès maintenant. Merci pour votre compréhension.",
+        "Bonjour,\n\nAvec beaucoup de regrets, je dois annuler ma participation au voyage. La situation qui s'impose à moi ne me laisse pas le choix. J'assume ma part des frais et je vous souhaite un voyage magnifique, même sans moi."
+      ],
+      humour: [
+        "Bonjour,\n\nCoup de théâtre migratoire : mon corps reste en France. Pourtant, les billets sont réservés — l'avion, lui, partira sans moi. Je vous envie déjà. Je vous rembourse et je vous souhaite un séjour éblouissant.",
+        "Salut,\n\nL'univers a décidé que je ne partirais pas, sans me consulter. Mon sac est encore là, prêt, mais moi je reste. Profitez pour moi, d'accord ?",
+        "Bonjour,\n\nGrande ironie : j'ai réservé ce voyage pour m'évader, et c'est la vie qui m'a confiné. Le rafting se fera sans moi, mais j'exige une photo de vous en train de crier dans les rapides. Remboursement de ma part en cours !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe vous confirme mon désistement pour le voyage. Je ne pourrai pas partir, et je préfère vous le dire maintenant plutôt que dans deux semaines. Voici ma part des frais déjà engagés ; je vous laisse organiser la suite comme il vous convient.",
+        "Bonjour,\n\nJe ne pourrai pas partir avec vous comme prévu. Ma décision est prise et il était honnête de vous la dire au plus vite. J'assume les frais me concernant et je vous souhaite un excellent voyage.",
+        "Bonjour,\n\nMon annulation est ferme et définitive. J'ai pris cette décision pour des raisons que je ne détaillerai pas. J'envoie ma part des frais ce jour, et je vous souhaite un très beau séjour."
+      ]
+    }
+  },
+  facture: {
+    titre: "Contester une facture erronée", emoji: "🧾", groupe: "Argent",
+    desc: "Ils vous ont facturé deux fois. Dites-le avec le sourire et les preuves.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe me permets de vous signaler une petite anomalie sur ma facture : le montant ne semble pas correspondre à ce qui était convenu. Peut-être s'agit-il d'une erreur de traitement ? Je vous joins les justificatifs. Je vous remercie par avance de votre relecture.",
+        "Bonjour,\n\nSauf mauvaise lecture de ma part, ma facture comporte un montant qui ne me semble pas juste. Pourriez-vous vérifier et, si c'est le cas, m'en envoyer une version corrigée ? Je vous en remercie et vous souhaite une belle journée.",
+        "Bonjour,\n\nEn examinant ma facture, j'ai relevé un doublon de prélèvement. Je joins les captures d'écran de mon relevé. Je vous serais reconnaissant(e) de bien vouloir procéder au remboursement de la somme en trop."
+      ],
+      humour: [
+        "Bonjour,\n\nJ'ai reçu une facture où vous payez visiblement mes cours de yoga du mois. Mes hanches vous en seront reconnaissantes, mais mon compte en banque, moins. Pouvez-vous vérifier ?",
+        "Bonjour,\n\nPetite question : cette facture inclut-elle une option de luxe secrète dont j'ignore tout ? Si oui, je veux bien la description. Sinon, il y a comme une erreur de montant. D'avance merci !",
+        "Bonjour,\n\nJ'ai lu votre facture deux fois pour être sûr : elle me facture deux fois la même chose. Chapeau pour la cohérence, mais mon banquier n'a pas trouvé ça drôle. Merci de corriger !"
+      ],
+      fermete: [
+        "Bonjour,\n\nMa facture comporte une erreur manifeste : vous m'avez facturé un service déjà réglé. Je vous demande d'émettre une facture rectificative sous 8 jours et de procéder au remboursement. À défaut, je contesterai le prélèvement auprès de ma banque.",
+        "Bonjour,\n\nLe montant prélevé ne correspond pas au tarif contractuel, et je vous ai déjà signalé ce point. J'attends une rectification et un remboursement de la différence, avec confirmation écrite. Merci de traiter cette demande rapidement.",
+        "Bonjour,\n\nC'est ma deuxième relance sur cette facture erronée, sans réponse de votre part. Je vous demande le remboursement immédiat du trop-perçu, sinon je contacterai ma banque pour contester le débit et je signalerai le litige à l'UFC-Que Choisir."
+      ]
+    }
+  },
+  bailleur: {
+    titre: "Réclamer une réparation au bailleur", emoji: "🔧", groupe: "Quotidien",
+    desc: "Un robinet qui fuit depuis trois mois. Le locataire a des droits, et des mots justes.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe me permets de revenir vers vous au sujet de la fuite sous l'évier, qui persiste depuis quelques semaines. Serait-il possible d'organiser l'intervention d'un plombier prochainement ? Je reste très disponible pour l'accès au logement. Je vous remercie par avance.",
+        "Bonjour,\n\nLe radiateur de la chambre ne fonctionne toujours pas malgré ma précédente demande. Je serais ravi·e de convenir d'une date avec vous ou l'artisan de votre choix. Merci beaucoup de votre retour.",
+        "Bonjour,\n\nJe reviens vers vous concernant la réparation signalée il y a trois semaines. Les occupants du logement (moi) commencent à s'inquiéter de l'usage normal de l'évier. Pouvons-nous fixer une date d'intervention cette semaine ?"
+      ],
+      humour: [
+        "Bonjour,\n\nDepuis trois mois, mon évier a décidé de se jeter à l'eau — au sens propre. Il commence à me parler de piscine. Un plombier sauverait ma foi en l'immobilier. Merci !",
+        "Bonjour,\n\nExcellente nouvelle : j'ai appris à vivre avec la fuite, cela fait de moi une meilleure nageuse. Mais je préférerais vivre sans. Pouvez-vous envoyer quelqu'un ?",
+        "Bonjour,\n\nMa cuisine s'est déclarée zone humide officielle. Les araignées sont ravis, moi un peu moins. Une intervention rapide vous éviterait de me voir construire une arche dans le salon. Merci d'avance !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJ'ai signalé la fuite sous l'évier il y a deux mois, sans effet. Je vous mets en demeure de faire réaliser la réparation nécessaire dans un délai de 15 jours, conformément à vos obligations de bailleur. Sans réponse, je saisirai la commission départementale de conciliation.",
+        "Bonjour,\n\nMalgré deux relances, aucune réparation n'a été effectuée et les dégâts s'aggravent. J'exige une intervention rapide, à défaut de quoi je mandaterai moi-même une entreprise et déduirai le coût du loyer.",
+        "Bonjour,\n\nTrois signalements, zéro intervention. Si aucune réparation n'est programmée sous 8 jours, je contacterai la protection juridique de mon assurance et j'effectuerai les travaux à vos frais, conformément à la loi."
+      ]
+    }
+  },
+  compliment: {
+    titre: "Faire un compliment sincère", emoji: "🌟", groupe: "Social",
+    desc: "Dire ce qui est beau sans que ce soit gênant. Un art sous-estimé.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe tenais simplement à vous dire que j'ai trouvé votre présentation remarquable : claire, humaine et parfaitement structurée. Je voulais que vous le sachiez, c'est rare. Bonne continuation !",
+        "Coucou,\n\nJe voulais juste te dire que tu rayonnais aujourd'hui. Pas de sous-entendu, rien à te vendre : juste le plaisir de le dire et de le voir.",
+        "Bonjour,\n\nVotre manière de gérer cette situation m'a vraiment impressionné·e. Vous avez su rester calme, juste et efficace — c'est un exemple pour moi. Merci d'être ainsi."
+      ],
+      humour: [
+        "Bonjour,\n\nJe ne sais pas ce que vous avez fait ce matin, mais votre bonne humeur est contagieuse. J'ai failli sourire dans le bus, c'est dire. Continuez !",
+        "Salut,\n\nTon look du jour est si réussi que j'ai failli être en retard à mon rendez-vous. Voilà, c'est dit, et je ne regrette rien.",
+        "Salut,\n\nJe dois te signaler un problème : depuis que je travaille avec toi, mes standards de qualité ont monté en flèche. C'est très inconfortable, mais c'est ta faute. Merci pour ça !"
+      ],
+      fermete: [
+        "Écoute,\n\nJe ne suis pas du genre à faire des compliments pour rien, alors je te le dis franchement : ton travail sur ce projet est excellent, et tu devrais le savoir. Voilà, c'était dit.",
+        "Bonjour,\n\nCe n'est pas de la politesse : vous avez géré cette situation avec une compétence rare. Je le dis sincèrement et j'ai envie que ce soit entendu.",
+        "Salut,\n\nJe vais être direct : tu es la personne la plus fiable que je connaisse. Quand tu dis quelque chose, ça se fait. Aujourd'hui je voulais que tu le saches, parce qu'on ne le dit jamais assez."
+      ]
+    }
+  },
+  aide: {
+    titre: "Refuser une aide non demandée", emoji: "🙅", groupe: "Social",
+    desc: "Merci, mais non merci. Le dire sans vexer celui qui veut bien faire.",
+    tons: {
+      politesse: [
+        "Merci beaucoup d'y avoir pensé, c'est vraiment gentil. Pour ce coup-ci, je préfère m'en occuper moi-même, j'ai besoin de le faire à ma façon. Mais je garde ton offre sous le coude !",
+        "Merci pour ta proposition, elle me touche. Je voudrais essayer seul·e cette fois, et je serai ravi·e de te demander un coup de main si je bloque. Merci encore !",
+        "Merci du fond du cœur pour ta proposition. Cette fois, j'ai besoin de le faire par moi-même — c'est important pour moi. Mais sache que ton offre m'a beaucoup touché(e)."
+      ],
+      humour: [
+        "Très touché·e par ta proposition, mais mon orgueil a déjà chargé son dossier et refuse toute assistance. Il est têtu. Je te ferai signe à la prochaine panique !",
+        "Merci ! Pour l'instant je veux savourer ma victoire en solo. Si je m'effondre, tu seras la première personne appelée à l'aide — promis.",
+        "Merci ! Mais je dois te prévenir : mes projets sont comme mes plantes — ils survivent mieux sans assistance. Je te ferai un compte rendu des dégâts !"
+      ],
+      fermete: [
+        "Merci, mais je ne veux pas d'aide sur ce point. Je préfère gérer à ma façon, et j'ai vraiment besoin qu'on respecte ce choix. Si je change d'avis, je le dirai.",
+        "Je t'entends, et je te remercie, mais ma réponse est non. Ce n'est pas un refus de toi, c'est ma volonté de faire moi-même. J'apprécierais que ce soit respecté sans qu'on insiste.",
+        "Merci pour la proposition, mais c'est non — et j'aimerais que ce soit accepté sans discussion. Ce projet est à moi, de A à Z, y compris les erreurs."
+      ]
+    }
+  },
+  groupe: {
+    titre: "Quitter un groupe WhatsApp trop bavard", emoji: "📱", groupe: "Quotidien",
+    desc: "214 messages non lus par jour. Le silence, ce luxe absolu.",
+    tons: {
+      politesse: [
+        "Bonjour à toutes et tous,\n\nJe vais quitter le groupe pour faire un peu de place dans mes notifications, mais je garde tous vos numéros et je reste ravi·e de vous lire en direct. Merci pour les discussions et à très vite !",
+        "Coucou,\n\nPetit message avant de partir : merci pour ces mois d'échanges, je quitte le groupe pour me reposer un peu les yeux. N'hésitez pas à m'écrire en privé, je réponds toujours. Bises à tous !",
+        "Bonjour à tous,\n\nJe quitte le groupe en vous remerciant pour ces moments d'échange. Ma vie numérique a besoin de moins de bruit, mais ma porte reste grande ouverte en privé. Prenez soin de vous !"
+      ],
+      humour: [
+        "Bonjour,\n\nAprès 4 000 messages, 812 mèmes et un débat historique sur la pizza ananas, j'ai décidé de prendre ma retraite du groupe. Ce fut un honneur. Je pars en laissant le sujet de la vaisselle à d'autres. Salut !",
+        "Coucou à tous !\n\nMon téléphone a demandé l'asile politique. Je quitte le groupe pour raison de survie mentale. Je vous aime, mais je vous aime mieux avec le mode silencieux activé.",
+        "Salut à tous,\n\nDerniers mots avant ma retraite numérique : merci pour les rires, les débats épiques et les mèmes de qualité. Mon pouce, lui, demande une pension de retraite anticipée. À bientôt en privé !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe quitte le groupe. Trop de messages, pas assez de contenu, et je n'ai plus de temps à y consacrer. Rien de personnel. Vous pouvez me joindre directement au numéro que vous avez.",
+        "Bonjour,\n\nJe me retire du groupe, ma décision est prise. Je préfère les échanges en tête-à-tête et je le dis franchement plutôt que de rester en mode muet pour l'éternité. À bientôt dans la vraie vie.",
+        "Bonjour,\n\nMa décision de quitter le groupe est prise et ne sera pas discutée. Je reste joignable en privé pour les sujets importants. Merci de respecter ce choix sans relancer le débat dans le groupe."
+      ]
+    }
+  },
+  plat: {
+    titre: "Dire que le plat était moyen", emoji: "🍳", groupe: "Social",
+    desc: "On vous demande « alors, c'était bon ? » Soyons honnêtes, mais tendres.",
+    tons: {
+      politesse: [
+        "L'ensemble était très agréable et le dessert m'a régalé·e ! Après, si tu veux un avis tout à fait honnête, j'ai trouvé le plat un peu fade — mais rien qui ne se corrige avec quelques épices. Bravo pour le reste !",
+        "Merci encore pour ce déjeuner ! J'ai bien aimé l'ambiance et le dessert. Petite nuance sur le plat principal, un peu moins à mon goût, mais j'en salue le travail.",
+        "C'était un vrai plaisir de goûter ta cuisine ! Mon avis honnête : le dessert était excellent, le plat manquait juste d'un peu d'assaisonnement à mon goût. Mais j'ai adoré le moment, et c'est ça l'essentiel."
+      ],
+      humour: [
+        "C'était délicieux… jusqu'à ce que le sel demande son visa d'entrée. Tout le reste était parfait, et je serais ravi·e de servir de goûteur pour la prochaine édition !",
+        "Un vrai voyage : j'ai commencé dans le plat, j'ai fini dans le dessert. Je recommande surtout la seconde étape. Et je reviens, évidemment !",
+        "Analyse culinaire officielle : le plat a raté son billet de train, mais le dessert a pris le jet privé. Le cuisinier garde mon estime et ma place à table pour la prochaine fois !"
+      ],
+      fermete: [
+        "Puisque tu veux mon avis sincère : le plat manquait de goût et le poisson était un peu trop cuit. Le reste était très bien, et je te le dis parce que tu as demandé la vérité, pas des compliments.",
+        "Sans filtre : ce n'était pas le meilleur repas, mais c'était correct. Je te le dis franchement parce que tu as demandé, et parce que je crois que ça t'aidera pour la prochaine fois.",
+        "Mon avis honnête, puisque tu insistes : le plat était en dessous de ce que tu sais faire, je le sais. Ce n'est pas pour te décourager, c'est parce que ta cuisine mérite qu'on lui dise la vérité."
+      ]
+    }
+  },
+  service: {
+    titre: "Réclamer un service promis depuis des mois", emoji: "🤝", groupe: "Social",
+    desc: "« Je t'aide pour ton déménagement, promis ! » Trois mois plus tard, rien.",
+    tons: {
+      politesse: [
+        "Coucou,\n\nJe me permets de te relancer gentiment sur le coup de main qu'on avait évoqué. Si ce n'est plus possible pour toi, dis-le-moi simplement, je m'organiserai autrement. Mais je voulais être sûr·e que ce n'était pas tombé aux oubliettes !",
+        "Salut,\n\nComment vas-tu ? Je viens aux nouvelles : je compte toujours sur toi pour le coup de main qu'on avait prévu, et je voulais juste vérifier que c'était toujours bon. Merci d'avance !",
+        "Salut,\n\nJe reviens vers toi au sujet de l'aide promise pour mon projet. Je sais que ton agenda est chargé, alors dis-moi simplement : c'est toujours d'actualité ou je dois trouver une autre solution ? Merci !"
+      ],
+      humour: [
+        "Coucou !\n\nCe message arrive de ma part, qui attend toujours ton coup de main, et de la part de mon déménagement, qui commence à s'organiser sans lui. Si ton agenda a une ouverture, je prends !",
+        "Salut,\n\nPetit rappel historique : tu m'as promis de l'aide… je crois que c'était sous l'Antiquité. Je plaisante (à moitié). Tu aurais un créneau ?",
+        "Salut,\n\nMon projet et moi avons ouvert une enquête pour disparition de coup de main. Dernières traces : une promesse, il y a trois mois, près d'une machine à café. Toute information utile est la bienvenue !"
+      ],
+      fermete: [
+        "Salut,\n\nTu m'avais promis un coup de main il y a trois mois, et je me suis organisé en comptant dessus. J'ai besoin d'une réponse claire : c'est oui ou c'est non ? Si c'est non, dis-le-moi franchement, je préfère ça à l'attente.",
+        "Coucou,\n\nOn avait un accord, et il n'a pas été tenu. Je ne cherche pas de reproche, juste une réponse nette : tu le fais ou pas ? Dis-moi maintenant, et on avance.",
+        "Salut,\n\nC'est la troisième fois que je relance sans réponse claire. C'est ma dernière relance : réponse oui ou non d'ici vendredi, sinon je considère que c'est non et je m'organise autrement."
+      ]
+    }
+  },
+  patron: {
+    titre: "Refuser une mission de son patron", emoji: "🗂️", groupe: "Travail",
+    desc: "On vous demande encore un dossier vendredi à 18 h. Non, mais avec diplomatie.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe vous remercie pour votre confiance. Je souhaite néanmoins attirer votre attention sur ma charge actuelle : accepter ce dossier supplémentaire compromettrait la qualité de mes missions en cours. Pouvons-nous prioriser ensemble, ou en décaler une partie ?",
+        "Bonjour,\n\nJe mesure l'importance de cette demande. Par transparence, mes capacités sont saturées cette semaine. Je peux soit décaler ma mission actuelle, soit traiter celle-ci la semaine prochaine. Quelle option vous convient ?",
+        "Bonjour,\n\nMerci de votre confiance. Pour garantir un travail de qualité, je dois vous alerter sur ma charge actuelle. Accepter ce dossier sans réorganisation risquerait de pénaliser l'ensemble. Pouvons-nous échanger sur les priorités ?"
+      ],
+      humour: [
+        "Bonjour,\n\nMa to-do list a pris peur et s'est cachée sous le bureau. Pour la rassurer, il faudrait choisir : soit ce nouveau dossier, soit les trois autres déjà promis. Vous êtes l'arbitre — le sort de la to-do list repose sur vous.",
+        "Bonjour,\n\nQuestion rhétorique : préférez-vous un dossier de plus rendu médiocrement, ou les dossiers actuels rendus brillamment ? Ma préférence penche pour la seconde option, et ma journée pour la première.",
+        "Bonjour,\n\nMon agenda vient de subir une attaque de panique en lisant votre demande. Pour le calmer, j'ai besoin d'un arbitrage clair : quelle mission doit tomber pour que celle-ci entre ?"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe ne pourrai pas prendre cette mission supplémentaire : ma semaine est complète et je refuse de livrer un travail bâclé. Si cette mission est prioritaire, dites-le-moi clairement et je délègue ou décale le reste.",
+        "Bonjour,\n\nMa réponse est non pour cette semaine, et je l'assume. Ma charge est déjà au maximum raisonnable. Je reste ouvert à en discuter sur le planning global, mais pas à empiler sans arbitrage.",
+        "Bonjour,\n\nJe refuse cette mission dans les conditions actuelles, et j'assume cette réponse. Une charge de travail excessive produit un travail médiocre, ce qui ne sert ni l'équipe ni l'entreprise. Un arbitrage est nécessaire."
+      ]
+    }
+  },
+  collegue: {
+    titre: "Faire taire un collègue bavard", emoji: "🗣️", groupe: "Travail",
+    desc: "45 minutes de récit de week-end pendant que le dossier attend.",
+    tons: {
+      politesse: [
+        "Salut,\n\nJ'adore nos échanges, vraiment. Mais là je suis dans le dur avec ce dossier, et j'ai besoin de silence pendant deux heures. On reprend la discussion à la pause café, promis ?",
+        "Salut,\n\nPetit aveu : j'ai du mal à me concentrer quand on discute en travaillant. Tu me rendrais service en reprenant notre chat tout à l'heure — j'aurai tout mon cerveau disponible !",
+        "Salut,\n\nJ'ai une échéance serrée aujourd'hui et j'ai besoin de me concentrer à fond. On remet notre discussion à 15 h ? Ça me fera une belle pause bien méritée !"
+      ],
+      humour: [
+        "Salut,\n\nTon histoire de week-end mérite un podcast, sérieusement. Mais mon dossier mérite ma survie professionnelle. Pause à 15 h, raconte-moi tout : je serai ton premier fan.",
+        "Salut,\n\nMon cerveau vient d'afficher « mémoire saturée » : trop de détails sur ta soirée. Redémarre-le moi à la pause, il sera tout neuf.",
+        "Salut,\n\nBon journal télévisé ! Épisode passionnant, mais je dois sauver un dossier de la noyade. Rediffusion à la pause café — prépare les graphiques, j'ai plein de questions."
+      ],
+      fermete: [
+        "Salut,\n\nJe dois travailler et je n'y arrive pas en discutant. J'ai besoin de silence jusqu'à midi, sans exception. On parlera ensuite, avec plaisir.",
+        "Salut,\n\nJe vais être direct : là, je bosse. Les bavardages pendant mes heures de concentration, je ne peux plus. On cale un moment pour parler, mais pas maintenant.",
+        "Salut,\n\nJe demande le silence pour la matinée : j'ai une échéance et chaque interruption me fait perdre un temps précieux. Je compte sur ta compréhension, et on discutera à la pause."
+      ]
+    }
+  },
+  beauxparents: {
+    titre: "Fixer des limites à ses beaux-parents", emoji: "🏠", groupe: "Famille",
+    desc: "Visites surprises, commentaires sur l'éducation, conseils non sollicités. Poser le cadre.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nJe tenais à vous le dire avec toute ma bienveillance : nous adorons vos visites, mais nous avons besoin que vous préveniez avant de passer. Ce n'est pas un refus de vous voir, c'est une question d'organisation. Merci de votre compréhension.",
+        "Bonjour,\n\nPetit point que je préfère aborder franchement : certaines remarques sur notre façon de faire nous blessent un peu, même quand elles sont bien intentionnées. On vous aime et on compte sur vous pour respecter nos choix.",
+        "Bonjour,\n\nJe voulais vous parler d'un point important avec tout mon respect : notre foyer a besoin de ses propres règles, y compris sur les visites et les conseils. Ce n'est pas un rejet, c'est une construction. Merci de nous faire confiance."
+      ],
+      humour: [
+        "Bonjour,\n\nAnnonce officielle : notre salon est magnifique, mais il a besoin de préavis de 24 h avant toute visite surprise. Ce n'est pas vous, c'est notre pyjama du dimanche qui est timide.",
+        "Chers beaux-parents,\n\nNos rideaux adorent vous voir, mais notre organisation lessive-préavis n'aime pas les surprises. Un petit message la veille = thé + gâteau à l'arrivée. Marché conclu ?",
+        "Bonjour,\n\nNouvelle réglementation domestique : toute visite surprise déclenche automatiquement l'apparition du chaos (vaisselle, linge, chat en colère). Prévenez 24 h avant, et vous verrez la version propre de notre vie !"
+      ],
+      fermete: [
+        "Bonjour,\n\nJe vous le dis clairement : les visites sans prévenir ne sont plus possibles chez nous. C'est une limite que nous posons, elle n'est pas négociable, et j'aimerais qu'elle soit respectée sans discussion.",
+        "Bonjour,\n\nNous vous aimons, mais vos commentaires sur notre éducation nous blessent. À partir de maintenant, ce sujet est clos : plus de remarques, ou moins de visites. À vous de choisir.",
+        "Bonjour,\n\nJe pose un cadre clair et définitif : nos choix de vie ne sont plus un sujet de discussion. Nous respectons les vôtres, et nous attendons la même considération. C'est la condition d'une belle relation familiale."
+      ]
+    }
+  },
+  enfant: {
+    titre: "Dire non à son enfant sans crier", emoji: "🧸", groupe: "Famille",
+    desc: "Le troisième « achète-moi ça » du magasin. Tenir fermement, avec amour.",
+    tons: {
+      politesse: [
+        "Mon chéri, ma chérie,\n\nJe comprends que tu veuilles ce joujou, il est très joli. Mais aujourd'hui, la réponse est non, et ma réponse ne changera pas même si tu insistes. On peut le mettre sur ta liste d'anniversaire si tu veux.",
+        "Mon cœur,\n\nJe t'entends et je comprends ta déception. La réponse reste non, parce que nous avons déjà convenu de nos règles. Je t'aime beaucoup, mais non, c'est non.",
+        "Mon trésor,\n\nJe sais que c'est frustrant d'entendre non, surtout quand tu veux vraiment ce jouet. Mais notre règle est claire et je la respecterai. Si tu veux, on note ton idée pour ton anniversaire ?"
+      ],
+      humour: [
+        "Mini-moi,\n\nTa technique de négociation est impressionnante, mais mon impose-rangement est plus coriace. Réponse : non. Bonus : je t'offre un câlin premium en compensation.",
+        "Mon trésor,\n\nTu as déjà utilisé l'argument « mais papa/maman il a dit oui » cette semaine. Crash total de mon système. Réponse : non, avec amour et un cookie.",
+        "Petit bout,\n\nTon niveau de persuasion approche celui des grands vendeurs de voitures. Mais même les grands vendeurs n'ont rien face au bouclier parental « non c'est non ». Câlin de consolation offert !"
+      ],
+      fermete: [
+        "Mon chéri, ma chérie,\n\nLa réponse est non, définitivement. Je ne crie pas, je ne me fâche pas, mais ce n'est pas négociable. Si tu continue d'insister, on rentre tout de suite.",
+        "Mon cœur,\n\nNon. Je comprends ta frustration, et tu as le droit d'être fâché(e). Mais ma décision est prise, et insister ne changera rien. Respire, et on repart.",
+        "Mon chéri, ma chérie,\n\nMa réponse est non, et elle le restera. Tu peux être déçu(e), c'est normal, mais tu ne peux pas changer ma décision par la répétition. On discute de ce que tu ressens, mais pas de la réponse."
+      ]
+    }
+  },
+  medecin: {
+    titre: "Demander un second avis médical", emoji: "🩺", groupe: "Quotidien",
+    desc: "Un doute sur un diagnostic. Le demander sans offenser personne.",
+    tons: {
+      politesse: [
+        "Bonjour Docteur,\n\nMerci pour votre prise en charge. Pour ma propre tranquillité, j'aimerais recueillir un second avis sur le diagnostic. Cela ne remet rien en question — c'est ma manière de gérer mon inquiétude. Pourriez-vous m'indiquer la marche à suivre ?",
+        "Bonjour Docteur,\n\nJ'ai bien noté vos recommandations. J'aimerais néanmoins consulter un autre praticien pour comparer les avis, par prudence personnelle. Merci de votre compréhension et de votre professionnalisme.",
+        "Bonjour Docteur,\n\nJe vous suis reconnaissant(e) pour votre écoute. Par précaution personnelle, je souhaite obtenir un second avis avant de m'engager dans ce traitement. J'espère que vous comprendrez cette démarche de prudence."
+      ],
+      humour: [
+        "Bonjour Docteur,\n\nVotre diagnostic est probablement parfait, mais ma grand-mère m'a transmis un gène rare : le doute médical. Un second avis me permettrait de dormir — c'est une démarche de tranquillité, pas de défiance.",
+        "Bonjour Docteur,\n\nJe vous fais confiance, mais mon cerveau 3 h du matin, lui, a des questions. Un second avis calmerait cette créature nocturne. Merci !",
+        "Bonjour Docteur,\n\nEntre votre diagnostic et mon angoisse googliste, il faut un arbitre. Un second avis professionnel désamorcerait ma machine à inquiétude. Merci de votre compréhension !"
+      ],
+      fermete: [
+        "Bonjour Docteur,
+J'ai besoin d'un second avis, c'est mon droit et je l'exerce. J'attends votre aide pour orienter ma démarche, et je vous remercie pour ce que vous avez déjà fait.",
+        "Bonjour Docteur,\n\nMa demande de second avis est ferme : j'en ai besoin pour avancer sereinement. Je vous demande de me transmettre mon dossier médical complet, conformément à mon droit d'accès.",
+        "Bonjour Docteur,\n\nEntre votre diagnostic et mes doutes légitimes, il faut des certitudes. Un second avis professionnel serait un plus. Merci de votre compréhension."
+      ]
+    }
+  },
+  anniversaire: {
+    titre: "S'excuser d'avoir oublié un anniversaire", emoji: "🎂", groupe: "Social",
+    desc: "Le jour J est passé, zéro message envoyé. Rattraper avec honnêteté.",
+    tons: {
+      "Bonjour Docteur,\n\nJe souhaite obtenir un second avis avant de suivre ce traitement. Il s'agit de ma santé et je prends cette décision sans animosité. Merci de me fournir mon dossier médical pour la consultation.": null,
+      politesse: [
+        "Coucou,\n\nJe suis sincèrement désolé(e) : j'ai laissé passer ton anniversaire, et ce n'est ni un oubli de personne ni un manque d'affection. C'est ma faute, point. J'aimerais me rattraper autour d'un verre cette semaine — tu me pardonneras ?",
+        "Salut,\n\nJe dois réparer une erreur : j'ai oublié ton anniversaire, et je m'en veux vraiment. Aucune excuse valable, juste des excuses sincères. Dis-moi quand je peux te fêter en retard !",
+        "Coucou,\n\nHonte sur moi : ton anniversaire m'a échappé. Ce n'est pas toi qui comptes moins, c'est moi qui ai été tête en l'air. J'aimerais vraiment me rattraper — dis-moi quand je peux te gâter !"
+      ],
+      humour: [
+        "Coucou,\n\nMon cerveau a perdu ton anniversaire dans un colis postal mental. Il est introuvable. En compensation : gâteau, cadeau et chantage affectif léger. Bon anniversaire en retard, tu m'accordes ta clémence ?",
+        "Salut,\n\nOfficiellement : j'ai oublié. Non-officiellement : j'étais en mission secrète pour l'ONU. Choisis la version qui te fait le plus rire, mais dans les deux cas, joyeux anniversaire et je me rattrape !",
+        "Coucou,\n\nBonne nouvelle : tu as maintenant droit à deux anniversaires cette année, le vrai et le mien en retard. Offre exclusive, très peu de gens l'obtiennent. Gâteau et cadeau en route, pardonne-moi !"
+      ],
+      fermete: [
+        "Salut,\n\nJ'ai oublié ton anniversaire et je ne vais pas me chercher des excuses : c'est un manque de ma part et je l'assume. J'espère que tu me pardonneras, et je tiens à te montrer que tu comptes pour moi.",
+        "Coucou,\n\nJe n'ai pas été à la hauteur et je le reconnais : ton anniversaire m'a échappé. Je ne me justifie pas. Je souhaite réparer ça concrètement — dis-moi ce qui te ferait plaisir.",
+        "Salut,\n\nJ'ai oublié ton anniversaire, c'est un fait, et je ne le maquillerai pas en catastrophe imaginée. Je m'en excuse pleinement et je veux le réparer de manière concrète. Ta réponse m'importe."
+      ]
+    }
+  },
+  vente: {
+    titre: "Négocier un prix d'occasion", emoji: "🛒", groupe: "Argent",
+    desc: "« 500 €, ferme. » Votre budget : 380 €. Faire une offre polie mais solide.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nVotre objet m'intéresse vraiment. Mon budget est toutefois de 380 €. Seriez-vous ouvert(e) à cette proposition, ou à un compromis autour de 420 € avec remise en main propre rapide ? Merci pour votre retour.",
+        "Bonjour,\n\nJ'ai bien vu votre annonce et je comprends votre prix. Pour information, je peux vous proposer 400 € tout de suite, en venant chercher. Si cela vous convient, je suis disponible dès aujourd'hui.",
+        "Bonjour,\n\nVotre annonce m'intéresse sérieusement. Mon budget se situe à 380 €. Si cette offre vous intéresse, je peux venir chercher rapidement et payer en espèces. Merci pour votre réponse."
+      ],
+      humour: [
+        "Bonjour,\n\nJ'adore votre objet, mon portefeuille un peu moins. Offre officielle : 380 € + mon admiration éternelle + un café. Si c'est non, je comprendrai et je pleurerai en silence.",
+        "Bonjour,\n\nVotre prix est juste… pour quelqu'un d'autre. Mon offre : 390 € cash, main propre, sourire inclus. Dernier avertissement : je reviens vers vous si vous refusez, c'est une menace d'amour.",
+        "Bonjour,\n\nAnalyse financière poussée (mon porte-monnaie a crié) : je peux offrir 380 €. En bonus, je vous promets d'en prendre soin mieux que moi de mon budget. Offre sérieuse, cœur sincère !"
+      ],
+      fermete: [
+        "Bonjour,\n\nMon offre est ferme : 380 €, en main propre cette semaine. Si cela ne vous convient pas, je respecterai votre choix et passerai mon chemin sans insister. Merci pour votre retour.",
+        "Bonjour,\n\nJe vous propose 400 €, c'est mon maximum. Réponse oui ou non suffira — je ne négocie pas sur cinquante messages. Dans les deux cas, merci pour votre annonce.",
+        "Bonjour,\n\nMon offre finale est de 380 €, valable jusqu'à demain soir. Au-delà, je passerai à autre chose sans rancune. Si vous acceptez, je viens chercher cette semaine avec le paiement prêt."
+      ]
+    }
+  },
+  commentaire: {
+    titre: "Répondre à un commentaire désagréable", emoji: "💬", groupe: "Travail",
+    desc: "Sur un réseau, un forum ou un groupe : garder sa classe en public.",
+    tons: {
+      politesse: [
+        "Bonjour,\n\nMerci pour votre message. Je perçois une critique dans vos mots, et je préfère vous répondre directement plutôt que de laisser planer un malentendu. Si vous souhaitez en discuter, je suis ouvert(e) — en privé si vous préférez.",
+        "Bonjour,\n\nJe remarque que votre commentaire porte une gêne que je n'avais pas perçue. Je vous invite, si vous le souhaitez, à m'en dire plus pour que je puisse répondre précisément. Bien cordialement.",
+        "Bonjour,\n\nMerci pour votre retour. J'aimerais comprendre précisément ce qui vous gêne, car votre message me semble porteur d'un malentendu que je préfère clarifier. Je reste à votre écoute, cordialement."
+      ],
+      humour: [
+        "Bonjour,\n\nMerci pour votre commentaire — je note l'effort, même si l'énergie semble avoir été principalement négative. Je reste disponible pour une version constructive si l'envie vous prend.",
+        "Bonjour,\n\nVotre message m'a fait sourire, notamment pour sa créativité dans les tournures. Si l'objectif était de me vexer, mission échouée. Si c'était d'attirer mon attention, mission réussie : parlons-en.",
+        "Bonjour,\n\nJ'ai lu votre commentaire avec attention, et j'ai particulièrement admiré la créativité des tournures. Si vous avez une vraie critique à formuler, je suis preneur — la version cryptée ne passe pas."
+      ],
+      fermete: [
+        "Bonjour,\n\nVotre commentaire est désagréable et je le nomme ainsi. Je préfère répondre publiquement pour poser les choses : si vous avez une critique précise, formulez-la avec des faits. Sinon, je vous invite à la retenue.",
+        "Bonjour,\n\nJe ne tolérerai pas ce ton sur mes publications. Ma position est claire : critique argumentée = bienvenue ; attaque gratuite = ignorée à l'avenir. Bonne journée.",
+        "Bonjour,\n\nJe réponds une seule fois et publiquement : votre message est une attaque, pas une critique. J'invite toute personne lisant ce fil à juger sur les faits, qui sont vérifiables. Je n'irai pas plus loin dans cet échange."
+      ]
+    }
+  }
+};
+
+/* ============================================================
+   ÉTAT & UTILITAIRES
+   ============================================================ */
+let categorieCourante = null, tonCourant = null, groupeActif = "Tous", dernierMessage = "";
+let ongletActif = "favoris";
+let session = JSON.parse(localStorage.getItem("del_session") || "null");
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const lire = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+const ecrire = (k, v) => localStorage.setItem(k, JSON.stringify(v));
+
+function toast(msg) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("on");
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove("on"), 2600);
+}
+
+function echapper(s) {
+  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+/* ============================================================
+   THÈME
+   ============================================================ */
+const btnTheme = $("#btn-theme");
+if (localStorage.getItem("del_theme") === "sombre") {
+  document.body.classList.add("sombre");
+  btnTheme.textContent = "☀️";
+}
+btnTheme.addEventListener("click", () => {
+  document.body.classList.toggle("sombre");
+  const sombre = document.body.classList.contains("sombre");
+  btnTheme.textContent = sombre ? "☀️" : "🌙";
+  localStorage.setItem("del_theme", sombre ? "sombre" : "clair");
+});
+
+/* ============================================================
+   CARTES, FILTRES, RECHERCHE
+   ============================================================ */
+const favoris = () => lire("del_favoris", []);
+const estFavori = t => favoris().some(f => f.texte === t);
+
+function renderCartes() {
+  const q = $("#recherche").value.trim().toLowerCase();
+  const conteneur = $("#liste-cartes");
+  let visibles = 0, html = "";
+
+  for (const cle in BIBLIOTHEQUE) {
+    const c = BIBLIOTHEQUE[cle];
+    const texte = (c.titre + " " + c.desc + " + " + c.groupe).toLowerCase();
+    if (groupeActif !== "Tous" && c.groupe !== groupeActif) continue;
+    if (q && !texte.includes(q)) continue;
+    visibles++;
+    html +=
+      '<article class="carte" data-cle="' + cle + '">' +
+        '<span class="etiquette-groupe">' + c.groupe + '</span>' +
+        '<button class="etoile" data-fav-cat="' + cle + '" title="Ajouter aux favoris">' +
+          (lire("del_favcat", []).includes(cle) ? "★" : "☆") + '</button>' +
+        '<div class="icone">' + c.emoji + '</div>' +
+        '<h3>' + echapper(c.titre) + '</h3>' +
+        '<p>' + echapper(c.desc) + '</p>' +
+        '<span class="lien">Générer le message</span>' +
+      '</article>';
+  }
+
+  conteneur.innerHTML = html;
+  $("#aucun").style.display = visibles === 0 ? "block" : "none";
+
+  conteneur.querySelectorAll(".carte").forEach(carte => {
+    carte.addEventListener("click", () => ouvrirCategorie(carte.dataset.cle));
+  });
+  conteneur.querySelectorAll(".etoile").forEach(btn => {
+    btn.addEventListener("click", e => {
+      e.stopPropagation();
+      const cle = btn.dataset.favCat;
+      let cats = lire("del_favcat", []);
+      if (cats.includes(cle)) { cats = cats.filter(x => x !== cle); btn.textContent = "☆"; toast("Situation retirée des favoris"); }
+      else { cats.push(cle); btn.textContent = "★"; toast("Situation ajoutée aux favoris ★"); }
+      ecrire("del_favcat", cats);
+      majBadge();
+    });
+  });
+}
+
+function renderFiltres() {
+  const groupes = ["Tous", ...new Set(Object.values(BIBLIOTHEQUE).map(c => c.groupe))];
+  $("#filtres").innerHTML = groupes.map(g =>
+    '<button class="filtre' + (g === groupeActif ? " actif" : "") + '" data-g="' + g + '">' + g + '</button>'
+  ).join("");
+  $$(".filtre").forEach(b => b.addEventListener("click", () => {
+    groupeActif = b.dataset.g;
+    renderFiltres();
+    renderCartes();
+  }));
+}
+
+$("#recherche").addEventListener("input", renderCartes);
+
+/* ============================================================
+   GÉNÉRATEUR
+   ============================================================ */
+function ouvrirCategorie(cle) {
+  categorieCourante = cle;
+  tonCourant = null;
+  $$(".ton").forEach(t => t.classList.remove("actif"));
+  $("#titre-gen").textContent = BIBLIOTHEQUE[cle].emoji + " " + BIBLIOTHEQUE[cle].titre;
+  $("#zone-cartes").style.display = "none";
+  $("#titre-categories").style.display = "none";
+  $("#resultat").classList.remove("visible");
+  const g = $("#generateur");
+  g.classList.add("visible");
+  g.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+$("#retour").addEventListener("click", () => {
+  $("#generateur").classList.remove("visible");
+  $("#zone-cartes").style.display = "";
+  $("#titre-categories").style.display = "";
+  $("#categories").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$$(".ton").forEach(t => t.addEventListener("click", () => {
+  $$(".ton").forEach(x => x.classList.remove("actif"));
+  t.classList.add("actif");
+  tonCourant = t.dataset.ton;
+}));
+
+function choisirMessage() {
+  const variantes = BIBLIOTHEQUE[categorieCourante].tons[tonCourant];
+  dernierMessage = variantes[Math.floor(Math.random() * variantes.length)];
+  return dernierMessage;
+}
+
+function afficherResultat() {
+  const noms = { politesse: "🤍 Ton : politesse", humour: "😊 Ton : humour", fermete: "🪨 Ton : fermeté" };
+  $("#etiquette-resultat").textContent = noms[tonCourant] + " — " + BIBLIOTHEQUE[categorieCourante].titre;
+  $("#message").textContent = dernierMessage;
+  $("#resultat").classList.add("visible");
+  $("#btn-fav-msg").textContent = estFavori(dernierMessage) ? "★ Dans les favoris" : "☆ Favori";
+  $("#resultat").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function historiser() {
+  let h = lire("del_histo", []);
+  h = h.filter(x => x.texte !== dernierMessage);
+  h.unshift({ texte: dernierMessage, cat: BIBLIOTHEQUE[categorieCourante].titre, ton: tonCourant, date: Date.now() });
+  ecrire("del_histo", h.slice(0, 100));
+  rendreTiroir();
+  if (session) {
+    fetch("/api/historique", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.token },
+      body: JSON.stringify({ texte: dernierMessage, cat: BIBLIOTHEQUE[categorieCourante].titre, ton: tonCourant })
+    }).catch(() => {});
+  }
+}
+
+$("#btn-generer").addEventListener("click", () => {
+  if (!tonCourant) { toast("Choisissez d'abord un ton 🙂"); return; }
+  const btn = $("#btn-generer");
+  btn.disabled = true;
+  btn.textContent = "Recherche des mots justes…";
+  setTimeout(() => {
+    choisirMessage();
+    afficherResultat();
+    historiser();
+    let n = parseInt(localStorage.getItem("del_count") || "0") + 1;
+    localStorage.setItem("del_count", n);
+    $("#stat-vous").textContent = n;
+    btn.disabled = false;
+    btn.textContent = "Trouver mes mots";
+  }, 420);
+});
+
+$("#btn-autre").addEventListener("click", () => {
+  if (!categorieCourante || !tonCourant) return;
+  choisirMessage();
+  afficherResultat();
+  historiser();
+});
+
+/* ============================================================
+   ACTIONS SUR LE MESSAGE
+   ============================================================ */
+$("#btn-copier").addEventListener("click", () => {
+  navigator.clipboard.writeText(dernierMessage)
+    .then(() => toast("Message copié ✦ Il ne reste qu'à l'envoyer"))
+    .catch(() => toast("Copie impossible sur ce navigateur"));
+});
+
+$("#btn-wa").addEventListener("click", () => {
+  window.open("https://wa.me/?text=" + encodeURIComponent(dernierMessage), "_blank");
+});
+
+$("#btn-mail").addEventListener("click", () => {
+  window.location.href = "mailto:?subject=" + encodeURIComponent("Un message rédigé avec Délicatement") +
+    "&body=" + encodeURIComponent(dernierMessage);
+});
+
+$("#btn-partager").addEventListener("click", async () => {
+  if (navigator.share) {
+    try { await navigator.share({ title: "Délicatement", text: dernierMessage }); }
+    catch (e) { /* annulé */ }
+  } else {
+    navigator.clipboard.writeText(dernierMessage);
+    toast("Partage indisponible : message copié");
+  }
+});
+
+$("#btn-fav-msg").addEventListener("click", () => {
+  let f = favoris();
+  if (estFavori(dernierMessage)) {
+    f = f.filter(x => x.texte !== dernierMessage);
+    toast("Message retiré des favoris");
+  } else {
+    f.unshift({ texte: dernierMessage, cat: BIBLIOTHEQUE[categorieCourante].titre, ton: tonCourant, date: Date.now() });
+    toast("Message ajouté aux favoris ★");
+  }
+  ecrire("del_favoris", f.slice(0, 50));
+  $("#btn-fav-msg").textContent = estFavori(dernierMessage) ? "★ Dans les favoris" : "☆ Favori";
+  rendreTiroir();
+  majBadge();
+});
+
+/* ============================================================
+   COMPTE / CONNEXION
+   ============================================================ */
+function majBoutonCompte() {
+  const b = $("#btn-compte");
+  if (session) {
+    b.textContent = "✓";
+    b.title = "Connecté : " + session.email + " (cliquer pour se déconnecter)";
+  } else {
+    b.textContent = "👤";
+    b.title = "Se connecter";
+  }
+}
+
+$("#btn-compte").addEventListener("click", () => {
+  if (session) {
+    if (confirm("Déconnexion de " + session.email + " ?")) {
+      session = null;
+      localStorage.removeItem("del_session");
+      majBoutonCompte();
+      toast("À bientôt !");
+    }
+    return;
+  }
+  ouvrirModale("connexion");
+});
+
+function ouvrirModale(mode) {
+  $("#modale-erreur").textContent = "";
+  if (mode === "inscription") {
+    $("#modale-titre").textContent = "Créer un compte";
+    $("#modale-action").textContent = "Créer mon compte";
+    $("#modale-bascule").textContent = "Déjà un compte ? Se connecter";
+    $("#modale-bascule").dataset.mode = "connexion";
+  } else {
+    $("#modale-titre").textContent = "Bienvenue sur Délicatement";
+    $("#modale-action").textContent = "Se connecter";
+    $("#modale-bascule").textContent = "Pas encore de compte ? Créer un compte";
+    $("#modale-bascule").dataset.mode = "inscription";
+  }
+  $("#modale-fond").classList.add("on");
+  $("#modale-email").focus();
+}
+$("#fermer-modale").addEventListener("click", () => $("#modale-fond").classList.remove("on"));
+$("#modale-fond").addEventListener("click", e => { if (e.target === $("#modale-fond")) $("#modale-fond").classList.remove("on"); });
+$("#modale-bascule").addEventListener("click", () => {
+  ouvrirModale($("#modale-bascule").dataset.mode === "inscription" ? "inscription" : "connexion");
+});
+
+$("#modale-action").addEventListener("click", async () => {
+  const email = $("#modale-email").value.trim().toLowerCase();
+  const mdp = $("#modale-mdp").value;
+  const enInscription = $("#modale-action").textContent.includes("Créer");
+  if (!email.includes("@")) { $("#modale-erreur").textContent = "E-mail invalide."; return; }
+  if (mdp.length < 6) { $("#modale-erreur").textContent = "Mot de passe : 6 caractères minimum."; return; }
+
+  const bouton = $("#modale-action");
+  bouton.disabled = true;
+  bouton.textContent = "Un instant…";
+
+  const endpoint = enInscription ? "/api/inscrire" : "/api/connexion";
+  try {
+    const rep = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, mdp })
+    });
+    const data = await rep.json();
+    if (data.erreur) {
+      $("#modale-erreur").textContent = data.erreur;
+    } else {
+      session = data;
+      localStorage.setItem("del_session", JSON.stringify(session));
+      $("#modale-fond").classList.remove("on");
+      majBoutonCompte();
+      toast(enInscription ? "Bienvenue, " + data.email + " ✦ Votre historique est désormais sauvegardé." : "Content de vous revoir, " + data.email + " ✦");
+      chargerHistoriqueServeur();
+    }
+  } catch (e) {
+    $("#modale-erreur").textContent = "Serveur indisponible. Vérifiez la connexion.";
+  }
+bouton.disabled = false;
+    bouton.textContent = enInscription ? "Créer mon compte" : "Se connecter";
+  }
+});
+
+/* ============================================================
+   HISTORIQUE SERVEUR
+   ============================================================ */
+async function chargerHistoriqueServeur() {
+  if (!session) return;
+  try {
+    const rep = await fetch("/api/historique", {
+      headers: { "Authorization": "Bearer " + session.token }
+    });
+    const data = await rep.json();
+    if (Array.isArray(data.historiques)) {
+      const local = lire("del_histo", []);
+      const fusion = [...data.historiques.map(h => ({ texte: h.texte, cat: h.categorie, ton: h.ton, date: new Date(h.date).getTime() }))];
+      for (const l of local) if (!fusion.some(x => x.texte === l.texte)) fusion.push(l);
+      ecrire("del_histo", fusion.slice(0, 100));
+      rendreTiroir();
+      majBadge();
+    }
+  } catch (e) { /* hors ligne : on garde le local */ }
+}
+
+/* ============================================================
+   TIROIR (Favoris / Historique)
+   ============================================================ */
+$("#btn-tiroir").addEventListener("click", () => {
+  ongletActif = "favoris";
+  rendreTiroir();
+  $("#tiroir").classList.add("on");
+});
+$("#fermer-tiroir").addEventListener("click", () => $("#tiroir").classList.remove("on"));
+
+function majBadge() {
+  const total = favoris().length + lire("del_histo", []).length;
+  const b = $("#badge-tiroir");
+  b.textContent = total;
+  b.style.display = total > 0 ? "flex" : "none";
+}
+
+function rendreTiroir() {
+  $$(".onglet").forEach(o => o.classList.toggle("actif", o.dataset.onglet === ongletActif));
+  const liste = $("#tiroir-liste");
+  const items = ongletActif === "favoris" ? favoris() : lire("del_histo", []);
+  $("#tiroir-vide").style.display = items.length === 0 ? "block" : "none";
+  liste.innerHTML = items.map((it, i) =>
+    '<div class="tiroir-item">' +
+      '<div class="tiroir-haut">' +
+        '<span class="mini-etiquette">' + echapper(it.cat || "Message") + " · " + (it.ton || "") + '</span>' +
+        '<span class="mini-date">' + new Date(it.date).toLocaleDateString("fr-FR") + '</span>' +
+      '</div>' +
+      '<p class="tiroir-texte">' + echapper(it.texte.length > 180 ? it.texte.slice(0, 180) + "…" : it.texte) + '</p>' +
+      '<div class="tiroir-actions">' +
+        '<button class="mini-btn" data-copier="' + i + '">📋 Copier</button>' +
+        (ongletActif === "favoris"
+          ? '<button class="mini-btn" data-retirer="' + i + '">✕ Retirer</button>'
+          : '<button class="mini-btn" data-favoriser="' + i + '">☆ Favori</button>') +
+      '</div>' +
+    '</div>'
+  ).join("");
+
+  liste.querySelectorAll("[data-copier]").forEach(b => b.addEventListener("click", () => {
+    navigator.clipboard.writeText(items[b.dataset.copier].texte);
+    toast("Message copié ✦");
+  }));
+  liste.querySelectorAll("[data-retirer]").forEach(b => b.addEventListener("click", () => {
+    const f = favoris(); f.splice(b.dataset.retirer, 1);
+    ecrire("del_favoris", f); rendreTiroir(); majBadge();
+  }));
+  liste.querySelectorAll("[data-favoriser]").forEach(b => b.addEventListener("click", () => {
+    const f = favoris();
+    const h = lire("del_histo", [])[b.dataset.favoriser];
+    if (h && !estFavori(h.texte)) { f.unshift(h); ecrire("del_favoris", f); toast("Ajouté aux favoris ★"); rendreTiroir(); majBadge(); }
+  }));
+}
+
+$$(".onglet").forEach(o => o.addEventListener("click", () => {
+  ongletActif = o.dataset.onglet;
+  rendreTiroir();
+}));
+
+/* ============================================================
+   SURPRENDS-MOI
+   ============================================================ */
+$("#btn-surprends").addEventListener("click", () => {
+  const cles = Object.keys(BIBLIOTHEQUE);
+  const cle = cles[Math.floor(Math.random() * cles.length)];
+  const tons = ["politesse", "humour", "fermete"];
+  categorieCourante = cle;
+  tonCourant = tons[Math.floor(Math.random() * tons.length)];
+  $$(".ton").forEach(t => t.classList.toggle("actif", t.dataset.ton === tonCourant));
+  $("#titre-gen").textContent = BIBLIOTHEQUE[cle].emoji + " " + BIBLIOTHEQUE[cle].titre;
+  $("#zone-cartes").style.display = "none";
+  $("#titre-categories").style.display = "none";
+  $("#generateur").classList.add("visible");
+  choisirMessage();
+  afficherResultat();
+  historiser();
+  let n = parseInt(localStorage.getItem("del_count") || "0") + 1;
+  localStorage.setItem("del_count", n);
+  $("#stat-vous").textContent = n;
+  $("#generateur").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ============================================================
+   AVIS
+   ============================================================ */
+async function chargerAvis() {
+  try {
+    const rep = await fetch("/api/avis");
+    const data = await rep.json();
+    const liste = $("#liste-avis");
+    if (!data.avis || data.avis.length === 0) {
+      liste.innerHTML = '<p class="aucun">Soyez la première personne à laisser un avis ✦</p>';
+      return;
+    }
+    liste.innerHTML = data.avis.map(a =>
+      '<div class="carte avis-carte">' +
+        '<div class="etoiles-avis">' + "★".repeat(a.note) + "☆".repeat(5 - a.note) + '</div>' +
+        '<p class="avis-texte">' + echapper(a.texte) + '</p>' +
+        '<span class="avis-auteur">' + echapper(a.email.split("@")[0]) + '</span>' +
+      '</div>'
+    ).join("");
+  } catch (e) {
+    $("#liste-avis").innerHTML = '<p class="aucun">Avis indisponibles pour le moment.</p>';
+  }
+}
+
+$("#form-avis").addEventListener("submit", async e => {
+  e.preventDefault();
+  if (!session) { ouvrirModale("connexion"); toast("Connectez-vous pour laisser un avis"); return; }
+  const note = parseInt(document.querySelector('[name="note"]:checked')?.value || "5");
+  const texte = $("#avis-texte").value.trim();
+  if (texte.length < 5) { toast("Écrivez au moins quelques mots 🙂"); return; }
+  try {
+    const rep = await fetch("/api/avis", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Authorization": "Bearer " + session.token },
+      body: JSON.stringify({ note, texte })
+    });
+    const data = await rep.json();
+    if (data.erreur) { toast(data.erreur); return; }
+    $("#avis-texte").value = "";
+    toast("Merci pour votre avis ✦");
+    chargerAvis();
+  } catch (err) { toast("Serveur indisponible"); }
+});
+
+/* ============================================================
+   NEWSLETTER
+   ============================================================ */
+$("#form-news").addEventListener("submit", e => {
+  e.preventDefault();
+  const email = $("#news-email").value.trim();
+  if (!email.includes("@")) { toast("E-mail invalide"); return; }
+  $("#news-email").value = "";
+  toast("Inscription confirmée ✦ À très vite dans votre boîte !");
+});
+
+/* ============================================================
+   PANNEAU ADMIN (?admin)
+   ============================================================ */
+if (location.search.includes("admin")) {
+  $("#admin").style.display = "block";
+}
+$("#btn-admin").addEventListener("click", async () => {
+  const cle = $("#admin-cle").value.trim();
+  try {
+    const rep = await fetch("/api/admin", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ cle })
+    });
+    const data = await rep.json();
+    if (data.erreur) { $("#admin-res").textContent = "Clé incorrecte."; return; }
+    $("#admin-res").innerHTML =
+      '<div class="admin-bloc"><strong>Membres :</strong> ' + data.membres + '</div>' +
+      '<div class="admin-bloc"><strong>Messages générés :</strong> ' + data.historiques + '</div>' +
+      '<div class="admin-bloc"><strong>Avis :</strong> ' + data.avis + '</div>';
+  } catch (e) { $("#admin-res").textContent = "Serveur indisponible."; }
+});
+
+/* ============================================================
+   ANIMATIONS & INITIALISATION
+   ============================================================ */
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add("montre"); });
+}, { threshold: 0.12 });
+function observerTout() { $$(".carte, .etape, .stat").forEach(el => observer.observe(el)); }
+
+$("#stat-vous").textContent = localStorage.getItem("del_count") || "0";
+$("#stat-membres").textContent = "…";
+fetch("/api/stats").then(r => r.json()).then(d => {
+  $("#stat-membres").textContent = d.membres || "0";
+  $("#stat-messages").textContent = d.historiques || "0";
+}).catch(() => { $("#stat-membres").textContent = "—"; $("#stat-messages").textContent = "—"; });
+
+$("#stat-situations").textContent = Object.keys(BIBLIOTHEQUE).length;
+renderFiltres();
+renderCartes();
+observerTout();
+majBadge();
+majBoutonCompte();
+chargerAvis();
+chargerHistoriqueServeur();
+</script>
+</body>
+</html>

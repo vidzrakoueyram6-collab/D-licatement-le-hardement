@@ -16,6 +16,13 @@ if (!process.env.DATABASE_URL) {
   console.error("La variable DATABASE_URL doit être ajoutée aux variables d'environnement.");
   process.exit(1);
 }
+const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false },
+  max: 5,
+  idleTimeoutMillis: 30000,
+  connectionTimeoutMillis: 10000
+});
 
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
